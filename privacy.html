@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy — FleetAI Console</title>
+  <style>
+    body{margin:0;padding:36px 20px 64px;background:#060913;color:#e2e8f0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;line-height:1.7}
+    .wrap{max-width:780px;margin:0 auto}
+    a{color:#38bdf8}
+    h1{color:#f8fafc;margin-top:0} h2{color:#7dd3fc;margin-top:28px;border-bottom:1px solid #1e293b;padding-bottom:6px}
+    .card{background:#0f172a;border:1px solid #1e293b;border-radius:12px;padding:16px 20px;margin:16px 0}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <p><a href="./">← Back to FleetAI Console</a></p>
+    <h1>Privacy Policy / 개인정보처리방침</h1>
+    <p>Effective Date: 2026-12-11 · Product: FleetAI Console (Windows Desktop Hub &amp; Remote Agent)</p>
+
+    <div class="card">
+      <strong>Zero-Telemetry Self-Hosted Architecture:</strong> FleetAI Console runs 100% locally on your own Windows PCs (bound to <code>127.0.0.1</code>). We do <strong>not</strong> operate central relay servers, do <strong>not</strong> record your screen video, keystrokes, clipboard, files, or AI prompts, and do <strong>not</strong> include third-party advertising or analytics trackers.
+    </div>
+
+    <h2>1. Data Stored Locally on Your Device</h2>
+    <ul>
+      <li>Configuration, salted scrypt passcode hashes, remote agent HMAC secrets, and immutable security audit logs are stored exclusively inside <code>%LOCALAPPDATA%\FleetAI_Console</code> on your computer.</li>
+      <li>You may delete all local data permanently at any time by uninstalling the app and deleting that folder.</li>
+    </ul>
+
+    <h2>2. Optional Network Connections Initiated by You</h2>
+    <ul>
+      <li><strong>Microsoft Store Edition:</strong> Licensing is handled directly by Microsoft Store with zero external license server requests.</li>
+      <li><strong>Web Direct Edition (Optional Pro Activation):</strong> When you explicitly click "Activate Key" with a Lemon Squeezy or Gumroad key, only the license key and device hostname are sent to that storefront's official verification API. Offline Ed25519 keys verify 100% locally with zero network traffic.</li>
+      <li><strong>Optional Remote Access:</strong> If you choose to enable Cloudflare Quick Tunnel, Cloudflare Tunnel, or Tailscale, traffic flows directly over your own encrypted tunnel and never passes through our servers.</li>
+    </ul>
+
+    <h2>3. 한국어 요약 (개인정보처리방침)</h2>
+    <p>FleetAI Console은 구매자 본인의 PC(<code>127.0.0.1</code>)에서만 동작하는 100% 자가 호스팅 프로그램입니다. 개발자 서버로 화면 영상·키 입력·클립보드·파일·AI 프롬프트 원문을 수집하거나 전송하지 않으며, 광고·추적 SDK를 포함하지 않습니다. 모든 설정과 감사 로그는 로컬 PC의 <code>%LOCALAPPDATA%\FleetAI_Console</code>에만 보관되며 언제든 삭제할 수 있습니다.</p>
+
+    <h2>4. Contact</h2>
+    <p>Questions about privacy or data handling? Visit our <a href="./support.html">Support Page</a>.</p>
+  </div>
+</body>
+</html>

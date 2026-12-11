@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FleetAI Console — Multi-PC AI Agent Fleet &amp; 30fps Zero-Trust Remote Control</title>
+  <meta name="description" content="Control all your Windows PCs, AI coding agents (Claude Code, Codex, Antigravity, Gemini CLI), and 30fps H.264 remote desktops from one self-hosted Zero-Trust console. Zero relay server cost.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="FleetAI Console — Multi-PC AI Agent Fleet &amp; 30fps Remote Control">
+  <meta property="og:description" content="Self-hosted Multi-PC AI Coding Agent Studio (Claude, Codex, AGY, Gemini) + 30fps H.264 Remote Desktop + Zero-Domain 1-Click Phone Access. Free for 2 PCs.">
+  <meta property="og:image" content="https://yonggunyoung.github.io/fleetai-console/og-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="FleetAI Console — Multi-PC AI Agent Fleet &amp; 30fps Remote Control">
+  <meta name="twitter:image" content="https://yonggunyoung.github.io/fleetai-console/og-cover.png">
+  <style>
+    :root {
+      --bg: #060913;
+      --bg2: #0c1222;
+      --card: #0f172a;
+      --border: rgba(148, 163, 184, 0.18);
+      --border-hi: rgba(56, 189, 248, 0.45);
+      --text: #f8fafc;
+      --sub: #94a3b8;
+      --cyan: #38bdf8;
+      --green: #34d399;
+      --purple: #a78bfa;
+      --amber: #fbbf24;
+    }
+    * { box-sizing: border-box; }
+    .hidden { display: none !important; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at 20% 0%, rgba(14, 165, 233, 0.14), transparent 42%),
+                  radial-gradient(circle at 82% 10%, rgba(167, 139, 250, 0.12), transparent 40%),
+                  var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+    /* Header */
+    header {
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: blur(14px);
+      background: rgba(6, 9, 19, 0.82);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px; gap: 14px;
+    }
+    .brand { display: flex; align-items: center; gap: 9px; font-weight: 800; font-size: 18px; letter-spacing: -0.02em; }
+    .brand-ic {
+      width: 32px; height: 32px; border-radius: 9px;
+      display: inline-flex; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, #0ea5e9, #6366f1);
+      box-shadow: 0 4px 16px rgba(14, 165, 233, 0.4);
+    }
+    .nav-links { display: flex; align-items: center; gap: 22px; font-size: 14px; color: var(--sub); }
+    .nav-links a:hover { color: #fff; }
+    .nav-cta { display: flex; align-items: center; gap: 8px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      padding: 10px 18px; border-radius: 10px; font-weight: 700; font-size: 14px;
+      border: 1px solid var(--border); background: var(--card); color: #fff;
+      cursor: pointer; transition: transform .12s ease, border-color .15s ease, filter .15s ease;
+    }
+    .btn:hover { border-color: var(--border-hi); transform: translateY(-1px); }
+    .btn-primary {
+      background: linear-gradient(135deg, #0ea5e9, #4f46e5);
+      border-color: rgba(125, 211, 252, 0.55);
+      box-shadow: 0 8px 26px rgba(14, 165, 233, 0.34);
+    }
+    .btn-primary:hover { filter: brightness(1.08); }
+    .btn-green {
+      background: linear-gradient(135deg, #10b981, #059669);
+      border-color: rgba(110, 231, 183, 0.55);
+    }
+    .btn-sm { padding: 7px 12px; font-size: 13px; border-radius: 8px; }
+    /* Hero */
+    .hero { padding: 76px 0 48px; text-align: center; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px; border-radius: 99px; font-size: 12.5px; font-weight: 700;
+      background: rgba(14, 165, 233, 0.14); border: 1px solid rgba(56, 189, 248, 0.38); color: #bae6fd;
+      margin-bottom: 18px;
+    }
+    h1 {
+      font-size: clamp(32px, 5.2vw, 56px); line-height: 1.12; letter-spacing: -0.03em;
+      margin: 0 auto 18px; max-width: 880px;
+    }
+    .grad {
+      background: linear-gradient(90deg, #38bdf8, #34d399, #a78bfa);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .hero-sub {
+      font-size: clamp(16px, 2vw, 19px); color: var(--sub);
+      max-width: 700px; margin: 0 auto 30px;
+    }
+    .hero-btns { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
+    .trust-row {
+      display: flex; justify-content: center; gap: 18px; flex-wrap: wrap;
+      font-size: 13px; color: var(--sub);
+    }
+    .trust-row span { display: inline-flex; align-items: center; gap: 6px; }
+    /* Architecture Showcase */
+    .showcase {
+      margin: 34px auto 0; max-width: 960px;
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.92), rgba(8, 13, 24, 0.96));
+      border: 1px solid var(--border-hi); border-radius: 18px; padding: 24px;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
+      text-align: left;
+    }
+    .arch-grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px;
+    }
+    .arch-box {
+      background: rgba(6, 11, 20, 0.85); border: 1px solid var(--border); border-radius: 12px; padding: 15px;
+    }
+    .arch-box h4 { margin: 0 0 6px; font-size: 14.5px; color: #fff; display: flex; align-items: center; gap: 6px; }
+    .arch-box p { margin: 0; font-size: 12.8px; color: var(--sub); }
+    .arch-badge {
+      display: inline-block; margin-top: 8px; padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 700;
+      background: rgba(52, 211, 153, 0.14); color: var(--green); border: 1px solid rgba(52, 211, 153, 0.32);
+    }
+    /* Sections */
+    section { padding: 62px 0; }
+    .sec-head { text-align: center; max-width: 680px; margin: 0 auto 38px; }
+    .sec-head h2 { font-size: clamp(24px, 3.6vw, 36px); margin: 0 0 10px; letter-spacing: -0.02em; }
+    .sec-head p { margin: 0; color: var(--sub); font-size: 15.5px; }
+    .feat-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 15px; padding: 22px;
+      transition: border-color .15s ease, transform .15s ease;
+    }
+    .card:hover { border-color: var(--border-hi); transform: translateY(-2px); }
+    .card-ico { font-size: 24px; margin-bottom: 10px; }
+    .card h3 { margin: 0 0 8px; font-size: 17px; }
+    .card p { margin: 0; font-size: 14px; color: var(--sub); }
+    /* Comparison Table */
+    .table-wrap { overflow-x: auto; border-radius: 14px; border: 1px solid var(--border); background: var(--card); }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 620px; }
+    th, td { padding: 13px 16px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { background: rgba(15, 23, 42, 0.95); color: #cbd5e1; font-weight: 700; }
+    th.hi, td.hi { background: rgba(14, 165, 233, 0.09); color: #f0f9ff; font-weight: 600; }
+    tr:last-child td { border-bottom: none; }
+    /* Pricing */
+    .price-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
+    .price-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 24px 20px;
+      display: flex; flex-direction: column; position: relative;
+    }
+    .price-card.pop {
+      border-color: rgba(56, 189, 248, 0.72);
+      background: linear-gradient(180deg, rgba(14, 165, 233, 0.14), var(--card) 55%);
+      box-shadow: 0 18px 50px rgba(14, 165, 233, 0.22);
+    }
+    .pop-tag {
+      position: absolute; top: -11px; right: 16px;
+      padding: 3px 10px; border-radius: 99px; font-size: 11px; font-weight: 800;
+      background: linear-gradient(90deg, #0ea5e9, #10b981); color: #04131c;
+    }
+    .price-name { font-size: 16px; font-weight: 800; }
+    .price-val { font-size: 36px; font-weight: 900; margin: 10px 0 4px; letter-spacing: -0.03em; }
+    .price-val span { font-size: 14px; font-weight: 500; color: var(--sub); }
+    .price-desc { font-size: 13px; color: var(--sub); margin-bottom: 16px; min-height: 40px; }
+    .price-ul { list-style: none; padding: 0; margin: 0 0 20px; flex: 1; display: flex; flex-direction: column; gap: 8px; font-size: 13.5px; color: #cbd5e1; }
+    /* FAQ */
+    .faq-list { max-width: 780px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; }
+    details {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 15px 18px;
+    }
+    summary { cursor: pointer; font-weight: 700; font-size: 15px; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+    details p { margin: 10px 0 0; font-size: 14px; color: var(--sub); }
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border); padding: 34px 0 48px;
+      color: var(--sub); font-size: 13.5px; text-align: center;
+    }
+    @media (max-width: 960px) {
+      .feat-grid, .arch-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .price-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 600px) {
+      .feat-grid, .arch-grid, .price-grid { grid-template-columns: 1fr; }
+      .hero { padding-top: 46px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#">
+        <span class="brand-ic">⚡</span>
+        <span>FleetAI Console</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#features" data-t="nav_feat">Features</a>
+        <a href="#compare" data-t="nav_cmp">Compare</a>
+        <a href="#pricing" data-t="nav_price">Pricing</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="nav-cta">
+        <button id="langBtn" type="button" class="btn btn-sm">🌐 한국어</button>
+        <a id="navBuyBtn" href="#pricing" class="btn btn-primary btn-sm" data-t="nav_cta">Get FleetAI</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="eyebrow" data-t="eyebrow">⚡ v1.0.1 Windows Standalone &amp; Microsoft Store · Zero Python · Zero Domain Required</div>
+        <h1 data-t="hero_h1">Command Every PC &amp; <span class="grad">AI Coding Agent</span> from One Zero-Trust Console</h1>
+        <p class="hero-sub" data-t="hero_sub">
+          Manage Claude Code, Codex, Antigravity &amp; Gemini sessions across unlimited Windows PCs — plus 30fps H.264 remote desktop, 1-click no-domain phone access, voice AI, and an Agent REST/SSE API. Zero relay server cost.
+        </p>
+        <div class="hero-btns">
+          <a id="heroMsStoreBtn" href="#pricing" class="btn btn-primary hidden" data-t="hero_ms">🪟 Buy on Microsoft Store (Zero SmartScreen)</a>
+          <a id="heroProBtn" href="#pricing" class="btn btn-primary" data-t="hero_pro">💎 Get Pro Lifetime ($79 Early Bird)</a>
+          <a id="heroFreeBtn" href="#pricing" class="btn btn-green" data-t="hero_free">⬇️ Download Free (2 PCs Forever)</a>
+        </div>
+        <div class="trust-row">
+          <span data-t="t1">✅ Zero monthly relay cost</span>
+          <span data-t="t2">✅ 1-click Windows Installer (.exe)</span>
+          <span data-t="t3">✅ Cloudflare Zero-Trust RS256 ready</span>
+          <span data-t="t4">✅ 14-day money-back guarantee</span>
+        </div>
+
+        <div class="showcase">
+          <div class="arch-grid">
+            <div class="arch-box">
+              <h4>📱 Phone / Tablet / Laptop</h4>
+              <p data-t="a1">Standalone PWA with Virtual Mouse, mobile keyboard, continuous Voice AI, and live multi-PC status dots.</p>
+              <span class="arch-badge">HTTPS · Cloudflare Access</span>
+            </div>
+            <div class="arch-box">
+              <h4>🛡️ Local Zero-Trust Hub (Main PC)</h4>
+              <p data-t="a2">Binds strictly to 127.0.0.1. scrypt passcode, brute-force lock, audit log, 30fps H.264 WebCodecs &amp; Agent API.</p>
+              <span class="arch-badge">0 Open Ports · $0 Server Cost</span>
+            </div>
+            <div class="arch-box">
+              <h4>🖥️ Unlimited Remote PC Agents</h4>
+              <p data-t="a3">1-click ZIP with standalone FleetAI_Agent.exe. Outbound WSS + HMAC-SHA256. Zero Python install required.</p>
+              <span class="arch-badge">Claude · Codex · AGY · Gemini</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="container">
+        <div class="sec-head">
+          <h2 data-t="f_h2">Built for AI Power Users &amp; Multi-PC Builders</h2>
+          <p data-t="f_sub">Stop juggling Remote Desktop apps, SSH terminals, and scattered coding agent tabs across 5 machines.</p>
+        </div>
+        <div class="feat-grid">
+          <div class="card">
+            <div class="card-ico">🤖</div>
+            <h3 data-t="f1_t">Unified AI Agent Studio</h3>
+            <p data-t="f1_d">Inspect live conversations, resume sessions, view artifacts, and dispatch prompts across Claude Code, Codex, Antigravity, and Gemini CLI from one browser.</p>
+          </div>
+          <div class="card">
+            <div class="card-ico">🎥</div>
+            <h3 data-t="f2_t">30fps Hardware H.264 Remote</h3>
+            <p data-t="f2_d">NVENC/QuickSync/AMF ultra-low-latency streaming with WebCodecs decoding, virtual cursor on mobile, anti-repeat keyboard pipeline, and multi-screen grid.</p>
+          </div>
+          <div class="card">
+            <div class="card-ico">📡</div>
+            <h3 data-t="f3_t">Broadcast Commander + Auto-Fallback</h3>
+            <p data-t="f3_d">Search matching sessions across all online PCs and send a command simultaneously. Automatically falls back across accounts/engines on quota errors.</p>
+          </div>
+          <div class="card">
+            <div class="card-ico">✨</div>
+            <h3 data-t="f4_t">Agent / Muse REST &amp; SSE API</h3>
+            <p data-t="f4_d">Connect external AI bots or voice assistants via scoped Bearer tokens, unified chat/voice instruct endpoints, Goal tracking, and real-time SSE streams.</p>
+          </div>
+          <div class="card">
+            <div class="card-ico">🔐</div>
+            <h3 data-t="f5_t">Zero-Trust Self-Hosted Security</h3>
+            <p data-t="f5_d">Binds strictly to 127.0.0.1 with Cloudflare Access RS256 JWT verification, scrypt passcode lock, HMAC-SHA256 agent auth, and immutable audit logs.</p>
+          </div>
+          <div class="card">
+            <div class="card-ico">🌐</div>
+            <h3 data-t="f6_t">Zero-Domain 1-Click Phone Access</h3>
+            <p data-t="f6_d">No custom domain needed! Generate an instant HTTPS link in 1 click (Quick Tunnel), connect via free Tailscale HTTPS, or bring your own Cloudflare domain.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="compare">
+      <div class="container">
+        <div class="sec-head">
+          <h2 data-t="c_h2">Why Builders Switch to FleetAI Console</h2>
+          <p data-t="c_sub">Traditional remote apps don't understand AI agents. AI wrappers can't click a GUI dialog when you need it.</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-t="ct_feat">Capability</th>
+                <th class="hi">⚡ FleetAI Console</th>
+                <th>RemoteView / TeamViewer</th>
+                <th>SSH / CLI Wrappers</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-t="cr1">Live AI Session Control (Claude/Codex/AGY/Gemini)</td>
+                <td class="hi">✅ Native + Auto-Fallback</td>
+                <td>❌ None</td>
+                <td>⚠️ Single CLI only</td>
+              </tr>
+              <tr>
+                <td data-t="cr2">30fps H.264 GUI Remote Desktop + Mobile Touch</td>
+                <td class="hi">✅ Built-in WebCodecs</td>
+                <td>✅ Yes</td>
+                <td>❌ Terminal only</td>
+              </tr>
+              <tr>
+                <td data-t="cr3">Multi-PC Broadcast + External Agent REST/SSE API</td>
+                <td class="hi">✅ Included in Pro</td>
+                <td>❌ None</td>
+                <td>❌ None</td>
+              </tr>
+              <tr>
+                <td data-t="cr4">Data Privacy &amp; Relay Server</td>
+                <td class="hi">✅ 100% Self-Hosted (0 ports)</td>
+                <td>⚠️ Vendor cloud relay</td>
+                <td>⚠️ Cloud relay or port open</td>
+              </tr>
+              <tr>
+                <td data-t="cr5">Pricing for 5 PCs</td>
+                <td class="hi">💎 $79 Once (Lifetime)</td>
+                <td>💸 $35–$100 / month</td>
+                <td>💸 $20+/mo or DIY</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <div class="container">
+        <div class="sec-head">
+          <h2 data-t="p_h2">Simple, Transparent Pricing</h2>
+          <p data-t="p_sub">Start free on 2 PCs forever. Upgrade once when your fleet grows — instant license key delivered automatically.</p>
+        </div>
+        <div class="price-grid">
+          <div class="price-card">
+            <div class="price-name">Free</div>
+            <div class="price-val">$0 <span>/ forever</span></div>
+            <div class="price-desc" data-t="p0_d">Try the full local Hub + 1 remote PC at zero cost.</div>
+            <ul class="price-ul">
+              <li>✅ Up to <b>2 PCs</b></li>
+              <li>✅ 30fps H.264 Remote Desktop</li>
+              <li>✅ AI Session Studio &amp; Voice AI</li>
+              <li>✅ Zero-Trust Local Hub + Diagnostics</li>
+            </ul>
+            <a id="planFreeBtn" href="#download-free" class="btn" data-t="p0_b">Download Free</a>
+          </div>
+
+          <div class="price-card pop">
+            <span class="pop-tag">EARLY BIRD · BEST VALUE</span>
+            <div class="price-name">💎 Pro Lifetime</div>
+            <div class="price-val">$79 <span>one-time</span></div>
+            <div class="price-desc" data-t="p1_d">Pay once, run your entire AI PC fleet forever with all v1.x updates.</div>
+            <ul class="price-ul">
+              <li>✅ <b>Unlimited PCs</b> + Agent EXE</li>
+              <li>✅ <b>Multi-Screen Grid</b> simultaneous control</li>
+              <li>✅ <b>Broadcast Commander</b> + Auto-Fallback</li>
+              <li>✅ <b>Agent / Muse REST &amp; SSE API</b></li>
+              <li>✅ All v1.x updates included</li>
+            </ul>
+            <a id="planLifeBtn" href="#checkout-pro-lifetime" class="btn btn-primary" data-t="p1_b">Get Pro Lifetime →</a>
+          </div>
+
+          <div class="price-card">
+            <div class="price-name">Pro Monthly</div>
+            <div class="price-val">$14 <span>/ month</span></div>
+            <div class="price-desc" data-t="p2_d">Flexible monthly subscription with all Pro features unlocked.</div>
+            <ul class="price-ul">
+              <li>✅ Everything in Pro Lifetime</li>
+              <li>✅ Unlimited PCs &amp; Multi-Screen</li>
+              <li>✅ Broadcast Commander &amp; Agent API</li>
+              <li>✅ Cancel anytime in 1 click</li>
+            </ul>
+            <a id="planMoBtn" href="#checkout-pro-monthly" class="btn" data-t="p2_b">Start Monthly</a>
+          </div>
+
+          <div class="price-card">
+            <div class="price-name">Team / Agency</div>
+            <div class="price-val">$39 <span>/ month</span></div>
+            <div class="price-desc" data-t="p3_d">For dev shops, automation studios, and AI agent ops teams.</div>
+            <ul class="price-ul">
+              <li>✅ Up to <b>5 Operator Hubs</b></li>
+              <li>✅ Unlimited Remote Agent PCs</li>
+              <li>✅ Priority setup &amp; custom scopes</li>
+              <li>✅ Commercial invoice / VAT receipt</li>
+            </ul>
+            <a id="planTeamBtn" href="#checkout-team" class="btn" data-t="p3_b">Choose Team</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="container">
+        <div class="sec-head">
+          <h2 data-t="q_h2">Frequently Asked Questions</h2>
+        </div>
+        <div class="faq-list">
+          <details open>
+            <summary data-t="q1_t">Do I need Python or Node.js installed on my Windows PCs?</summary>
+            <p data-t="q1_d">No! FleetAI Console ships as a self-contained Windows installer (.exe) and portable ZIP. Even the remote PC agent (FleetAI_Agent.exe) runs standalone with zero Python prerequisites.</p>
+          </details>
+          <details>
+            <summary data-t="q2_t">Do I need to buy a custom domain to connect from my phone?</summary>
+            <p data-t="q2_d">No! Open the built-in 🩺 Health modal and click "Start 1-Click Link" for an instant free HTTPS link (Cloudflare Quick Tunnel), or run free Tailscale (`tailscale serve --bg 8780`) for a permanent private HTTPS address. Power users can also connect their own Cloudflare Access domain.</p>
+          </details>
+          <details>
+            <summary data-t="q3_t">How do I activate my Pro license key after purchase?</summary>
+            <p data-t="q3_d">Right after checkout you receive your license key instantly by email. Open FleetAI Console, click the 💎 Free button in the topbar, paste your key, and Pro features unlock immediately.</p>
+          </details>
+          <details>
+            <summary data-t="q4_t">Does my screen video or AI prompt data pass through your servers?</summary>
+            <p data-t="q4_d">Never. FleetAI Console is 100% self-hosted on your own machines. Video streams, files, clipboard, and AI sessions stay exclusively between your devices and your own tunnel.</p>
+          </details>
+          <details>
+            <summary data-t="q5_t">What if Windows SmartScreen shows a warning on first run?</summary>
+            <p data-t="q5_d">For indie v1.0 releases without an EV certificate, Windows SmartScreen may show "Windows protected your PC". Click "More info → Run anyway". Every release ships with public SHA-256 checksums for full verification.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div><strong>⚡ FleetAI Console</strong> v<span id="footVer">1.0.1</span> · Self-Hosted Multi-PC AI Fleet &amp; Remote Control</div>
+      <div style="margin-top:8px;display:flex;justify-content:center;gap:16px;flex-wrap:wrap;">
+        <a href="./support.html">Support &amp; Setup Guide</a>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="./terms.html">Terms of Service</a>
+      </div>
+      <div style="margin-top:6px;">Zero telemetry · 100% Self-Hosted · 14-day refund guarantee</div>
+    </div>
+  </footer>
+
+  <script src="./checkout-config.js"></script>
+  <script>
+    (function () {
+      const cfg = window.FLEETAI_SALES_CONFIG || {};
+      const setHref = (id, url) => { const el = document.getElementById(id); if (el && url) el.href = url; };
+      if (cfg.msStoreUrl) {
+        const msBtn = document.getElementById('heroMsStoreBtn');
+        if (msBtn) { msBtn.href = cfg.msStoreUrl; msBtn.classList.remove('hidden'); }
+      }
+      setHref('heroProBtn', cfg.proLifetimeUrl || '#pricing');
+      setHref('heroFreeBtn', cfg.freeDownloadUrl || '#pricing');
+      setHref('planFreeBtn', cfg.freeDownloadUrl || '#pricing');
+      setHref('planLifeBtn', cfg.proLifetimeUrl || cfg.msStoreUrl || '#pricing');
+      setHref('planMoBtn', cfg.proMonthlyUrl || '#pricing');
+      setHref('planTeamBtn', cfg.teamMonthlyUrl || '#pricing');
+      if (cfg.version) document.getElementById('footVer').textContent = cfg.version;
+
+      const KO = {
+        nav_feat: '핵심 기능', nav_cmp: '경쟁 비교', nav_price: '가격 안내', nav_cta: '지금 시작',
+        eyebrow: '⚡ v1.0.1 Windows 독립 설치판 · MS Store · Python·도메인 불필요',
+        hero_h1: '모든 PC와 <span class="grad">AI 코딩 에이전트</span>를 단 하나의 Zero-Trust 콘솔로 통합 제어',
+        hero_sub: '여러 대의 Windows PC에서 돌아가는 Claude Code·Codex·Antigravity·Gemini 세션 관리부터 30fps H.264 초저지연 원격제어, 도메인 없는 1클릭 폰 접속, 음성 AI, 외부 Agent API까지. 중계 서버 유지비 0원.',
+        hero_ms: '🪟 Microsoft Store 정식판 구매 (SmartScreen 경고 0)',
+        hero_pro: '💎 Pro 평생 라이선스 ($79 얼리버드)',
+        hero_free: '⬇️ 무료 다운로드 (2대 영구 무료)',
+        t1: '✅ 월 중계서버 유지비 0원', t2: '✅ Windows 원클릭 설치(.exe)',
+        t3: '✅ Cloudflare Zero-Trust 완벽 지원', t4: '✅ 14일 환불 보장',
+        a1: '가상 마우스, 모바일 천지인·한손 키보드, 연속 음성 AI, 전 PC 실시간 초록불 상태를 스마트폰에서 단독 앱처럼 제어.',
+        a2: '127.0.0.1 전용 바인딩. scrypt 패스코드, 5회 잠금, 감사로그, 30fps H.264 WebCodecs, Agent API를 내 PC에서 직접 구동.',
+        a3: 'Python 설치 없이 FleetAI_Agent.exe 원클릭 ZIP으로 30초 연결. 아웃바운드 WSS + HMAC-SHA256 암호화.',
+        f_h2: '멀티 PC AI 빌더와 자동화 운영자를 위해 설계되었습니다',
+        f_sub: '원격 앱 따로, SSH 따로, PC마다 흩어진 AI 세션 창을 번갈아 여는 비효율을 끝내세요.',
+        f1_t: '통합 AI 에이전트 스튜디오', f1_d: 'Claude Code, Codex, Antigravity, Gemini CLI의 실제 세션을 브라우저 하나로 조회·이어가기·결과물 열람까지 즉시 처리합니다.',
+        f2_t: '30fps 하드웨어 H.264 초저지연 원격', f2_d: 'NVENC/QuickSync/AMF 하드웨어 인코딩 + WebCodecs 디코딩, 모바일 가상 마우스, 연타 방지 저지연 키보드, 멀티화면 동시 제어.',
+        f3_t: '전 PC 일괄 지시 & 자동 폴백', f3_d: '온라인 PC 전체에서 키워드로 AI 세션을 찾아 한 번에 명령을 발송하고, 한도 오류 시 다른 계정/엔진으로 자동 전환합니다.',
+        f4_t: 'Agent / Muse REST & SSE API', f4_d: '외부 AI 어시스턴트나 자동화 봇이 스코프 기반 Bearer 토큰으로 채팅·음성 지시와 실시간 목표(Goal) 진행률을 모니터링할 수 있습니다.',
+        f5_t: 'Zero-Trust 자가 호스팅 보안', f5_d: '127.0.0.1 바인딩(포트 개방 0), Cloudflare Access RS256 검증, scrypt 패스코드, HMAC-SHA256 에이전트 인증 및 불변 감사로그.',
+        f6_t: '도메인 없는 1클릭 외부 접속 & 자가진단', f6_d: '도메인을 살 필요가 없습니다! 1클릭 임시 HTTPS 링크(Quick Tunnel), 무료 고정 Tailscale HTTPS, 또는 본인 Cloudflare 도메인 중 원하는 대로 바로 연결됩니다.',
+        c_h2: '기존 원격 프로그램과 완전히 다른 이유',
+        c_sub: '리모트뷰·팀뷰어는 AI 세션을 모르고, CLI 래퍼는 급할 때 Windows GUI를 클릭할 수 없습니다.',
+        ct_feat: '기능 항목', cr1: '멀티 AI 세션 직접 제어 (Claude/Codex/AGY/Gemini)', cr2: '30fps H.264 GUI 원격 화면 + 모바일 터치',
+        cr3: '전 PC 일괄 지시 + 외부 Agent REST/SSE API', cr4: '데이터 보안 & 중계 서버', cr5: 'PC 5대 기준 비용',
+        p_h2: '단순하고 합리적인 가격',
+        p_sub: '2대까지는 영구 무료로 바로 써보세요. 결제 즉시 라이선스 키가 자동 발급됩니다.',
+        p0_d: '메인 허브 + 원격 PC 1대까지 기간 제한 없이 무료 체험.', p0_b: '무료판 다운로드',
+        p1_d: '단 1회 결제로 무제한 PC와 v1.x 모든 업데이트를 평생 사용.', p1_b: 'Pro 평생 라이선스 구매 →',
+        p2_d: '부담 없는 월 구독으로 모든 Pro 기능을 즉시 이용.', p2_b: '월간 플랜 시작',
+        p3_d: '개발 팀·에이전시·자동화 스튜디오용 다중 허브 라이선스.', p3_b: 'Team 플랜 선택',
+        q_h2: '자주 묻는 질문 (FAQ)',
+        q1_t: 'PC에 Python이나 Node.js를 따로 설치해야 하나요?',
+        q1_d: '아니요! 독립 실행형 Windows 설치파일(.exe)과 포터블 ZIP으로 제공되며, 원격 PC용 에이전트(FleetAI_Agent.exe)도 Python 없이 바로 실행됩니다.',
+        q2_t: '스마트폰으로 밖에서 접속하려면 도메인을 따로 사야 하나요?',
+        q2_d: '아니요! 콘솔 상단 🩺 진단 화면에서 [🚀 1클릭 외부링크 생성]을 누르면 도메인 없이 즉시 무료 HTTPS 주소가 생성됩니다. 고정 주소가 필요하면 무료 Tailscale(tailscale serve --bg 8780)이나 본인 Cloudflare 도메인을 연결할 수도 있습니다.',
+        q3_t: '구매 후 Pro 라이선스 키는 어떻게 활성화하나요?',
+        q3_d: '결제 직후 이메일로 라이선스 키가 자동 발송됩니다. 콘솔 상단 💎 Free 버튼을 눌러 키를 붙여넣으면 즉시 Pro 기능이 열립니다.',
+        q4_t: '내 화면 영상이나 AI 대화 내용이 판매자 서버를 거치나요?',
+        q4_d: '절대 아닙니다. 100% 구매자 본인 PC에서만 동작하며, 판매자 서버에는 어떤 화면·파일·프롬프트도 저장되거나 통과하지 않습니다.',
+        q5_t: '최초 실행 시 Windows SmartScreen 경고가 뜨면 어떻게 하나요?',
+        q5_d: '초기 v1.0 인디 배포판은 EV 코드서명 전 단계로 SmartScreen 안내가 뜰 수 있습니다. "추가 정보 → 실행"으로 진행하며, 모든 배포 파일은 SHA-256 해시로 무결성 검증이 가능합니다.'
+      };
+      const EN = {};
+      document.querySelectorAll('[data-t]').forEach((el) => { EN[el.getAttribute('data-t')] = el.innerHTML; });
+      let cur = (navigator.language || '').toLowerCase().startsWith('ko') ? 'ko' : 'en';
+      function applyLang(l) {
+        cur = l;
+        document.documentElement.lang = l;
+        const map = l === 'ko' ? KO : EN;
+        document.querySelectorAll('[data-t]').forEach((el) => {
+          const k = el.getAttribute('data-t');
+          if (map[k]) el.innerHTML = map[k];
+        });
+        document.getElementById('langBtn').textContent = l === 'ko' ? '🌐 English' : '🌐 한국어';
+      }
+      document.getElementById('langBtn').onclick = () => applyLang(cur === 'ko' ? 'en' : 'ko');
+      applyLang(cur);
+    })();
+  </script>
+</body>
+</html>

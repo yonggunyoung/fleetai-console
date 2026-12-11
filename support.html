@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Support &amp; Setup Guide — FleetAI Console</title>
+  <style>
+    body{margin:0;padding:36px 20px 64px;background:#060913;color:#e2e8f0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;line-height:1.7}
+    .wrap{max-width:780px;margin:0 auto}
+    a{color:#38bdf8}
+    h1{color:#f8fafc;margin-top:0} h2{color:#7dd3fc;margin-top:28px;border-bottom:1px solid #1e293b;padding-bottom:6px}
+    code{background:#0f172a;color:#bae6fd;padding:2px 6px;border-radius:5px}
+    .card{background:#0f172a;border:1px solid #1e293b;border-radius:12px;padding:16px 20px;margin:14px 0}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <p><a href="./">← Back to FleetAI Console</a></p>
+    <h1>Support &amp; Quick Setup Guide / 고객 지원</h1>
+
+    <div class="card">
+      <strong>Quick Start (30 Seconds):</strong>
+      <ol>
+        <li>Install <strong>FleetAI Console</strong> (Microsoft Store or Windows Installer <code>.exe</code>).</li>
+        <li>Launch the app — your browser opens automatically at <code>http://127.0.0.1:8780</code>.</li>
+        <li>Set your 6+ character Owner Passcode on the First-Run Setup screen.</li>
+        <li>Click <strong>🩺 Health</strong> in the topbar for 1-click self-diagnostics &amp; instant phone remote access.</li>
+      </ol>
+    </div>
+
+    <h2>Remote Phone Access Without Buying a Domain (Free)</h2>
+    <ul>
+      <li><strong>Option A — 1-Click Instant HTTPS Link:</strong> Open <strong>🩺 Health</strong> → click <strong>🚀 Start 1-Click Link</strong> (requires free <code>cloudflared</code>: <code>winget install Cloudflare.cloudflared</code>). Open the generated <code>https://*.trycloudflare.com</code> link on your phone and enter your passcode.</li>
+      <li><strong>Option B — Permanent Free HTTPS (Tailscale):</strong> Install free <a href="https://tailscale.com/download" target="_blank" rel="noopener">Tailscale</a> on your PC and phone, sign in, and run <code>tailscale serve --bg 8780</code> once.</li>
+      <li><strong>Option C — Custom Domain (Cloudflare Zero-Trust):</strong> Enter your domain &amp; Cloudflare Access details inside <strong>🩺 Health → Advanced</strong>.</li>
+    </ul>
+
+    <h2>30fps Hardware H.264 Acceleration</h2>
+    <p>If <strong>🩺 Health</strong> shows JPEG fallback, install FFmpeg once via PowerShell: <code>winget install Gyan.FFmpeg.Essentials</code> and restart FleetAI Console.</p>
+
+    <h2>Adding Remote PCs (Zero Python Required)</h2>
+    <p>Click <strong>＋ PC</strong> in the topbar → enter a name → download the generated <code>FleetAgent_*.zip</code> (contains standalone <code>FleetAI_Agent.exe</code>) → extract on the other Windows PC and double-click <code>Install_And_Start_Agent.bat</code>.</p>
+
+    <h2>Contact &amp; Bug Reports</h2>
+    <p>Need help with setup, billing, or feature requests? Open an issue or contact support via our official repository page or storefront support channel.</p>
+  </div>
+</body>
+</html>
