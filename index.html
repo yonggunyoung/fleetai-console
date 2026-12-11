@@ -180,6 +180,14 @@
       border-top: 1px solid var(--border); padding: 34px 0 48px;
       color: var(--sub); font-size: 13.5px; text-align: center;
     }
+    .live-promo-bar {
+      background: linear-gradient(90deg, #0284c7, #059669, #4f46e5);
+      color: #fff; text-align: center; padding: 9px 14px;
+      font-size: 13.5px; font-weight: 700; display: flex; justify-content: center; align-items: center; gap: 12px; flex-wrap: wrap;
+    }
+    .live-promo-bar a {
+      background: #fff; color: #04131c; padding: 3px 11px; border-radius: 99px; font-size: 12.5px; font-weight: 800;
+    }
     @media (max-width: 960px) {
       .feat-grid, .arch-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .price-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -190,8 +198,34 @@
       .hero { padding-top: 46px; }
     }
   </style>
+  <!-- Google Ads Global Tag (AW-18628781603) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18628781603"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'AW-18628781603');
+  </script>
+  <!-- Meta Pixel (1099172566477062) -->
+  <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1099172566477062');
+    fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1099172566477062&ev=PageView&noscript=1" /></noscript>
 </head>
 <body>
+  <div id="livePromoBar" class="live-promo-bar hidden">
+    <span data-t="live_bar_txt">🎉 LIVE on Microsoft Store! 14-Day Launch Promo: 33% OFF ($59.99 → $39.99 Lifetime · Zero Subscriptions)</span>
+    <a id="livePromoCta" href="https://apps.microsoft.com/detail/9NDLZSFL340R" target="_blank" rel="noopener" data-t="live_bar_cta">Buy Now ($39.99) →</a>
+  </div>
   <header>
     <div class="container nav">
       <a class="brand" href="#">
@@ -472,6 +506,24 @@
         const msBtn = document.getElementById('heroMsStoreBtn');
         if (msBtn) { msBtn.href = cfg.msStoreUrl; msBtn.classList.remove('hidden'); }
       }
+      if (cfg.msStoreLive && cfg.msStoreUrl) {
+        const bar = document.getElementById('livePromoBar');
+        const cta = document.getElementById('livePromoCta');
+        if (cta) cta.href = cfg.msStoreUrl;
+        if (bar) bar.classList.remove('hidden');
+      }
+      function trackOutbound(evName, val) {
+        try { if (typeof gtag === 'function') gtag('event', evName, { value: val, currency: 'USD' }); } catch {}
+        try { if (typeof fbq === 'function') fbq('track', val > 0 ? 'InitiateCheckout' : 'Lead', { content_name: 'FleetAI Console', value: val, currency: 'USD' }); } catch {}
+      }
+      ['heroMsStoreBtn', 'heroProBtn', 'planLifeBtn', 'livePromoCta'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('click', () => trackOutbound('click_buy_pro', 39.99));
+      });
+      ['heroFreeBtn', 'planFreeBtn'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('click', () => trackOutbound('click_download_free', 0));
+      });
       setHref('heroProBtn', cfg.proLifetimeUrl || '#pricing');
       setHref('heroFreeBtn', cfg.freeDownloadUrl || '#pricing');
       setHref('planFreeBtn', cfg.freeDownloadUrl || '#pricing');
@@ -482,6 +534,8 @@
 
       const KO = {
         nav_feat: '핵심 기능', nav_cmp: '경쟁 비교', nav_price: '가격 안내', nav_cta: '지금 시작',
+        live_bar_txt: '🎉 Microsoft Store 정식 출시! 14일 런칭 33% 특가 ($59.99 → $39.99 평생소장 · 월구독 없음)',
+        live_bar_cta: '런칭 특가 구매 ($39.99) →',
         eyebrow: '⚡ v1.0.1 Windows 독립 설치판 · MS Store · Python·도메인 불필요',
         hero_h1: '모든 PC와 <span class="grad">AI 코딩 에이전트</span>를 단 하나의 Zero-Trust 콘솔로 통합 제어',
         hero_sub: '여러 대의 Windows PC에서 돌아가는 Claude Code·Codex·Antigravity·Gemini 세션 관리부터 30fps H.264 초저지연 원격제어, 도메인 없는 1클릭 폰 접속, 음성 AI, 외부 Agent API까지. 중계 서버 유지비 0원.',
