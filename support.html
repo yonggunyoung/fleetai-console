@@ -32,7 +32,7 @@
     <ul>
       <li><strong>Option A — 1-Click Instant HTTPS Link:</strong> Open <strong>🩺 Health</strong> → click <strong>🚀 Start 1-Click Link</strong> (requires free <code>cloudflared</code>: <code>winget install Cloudflare.cloudflared</code>). Open the generated <code>https://*.trycloudflare.com</code> link on your phone and enter your passcode.</li>
       <li><strong>Option B — Permanent Free HTTPS (Tailscale):</strong> Install free <a href="https://tailscale.com/download" target="_blank" rel="noopener">Tailscale</a> on your PC and phone, sign in, and run <code>tailscale serve --bg 8780</code> once.</li>
-      <li><strong>Option C — Custom Domain (Cloudflare Zero-Trust):</strong> Enter your domain &amp; Cloudflare Access details inside <strong>🩺 Health → Advanced</strong>.</li>
+      <li><strong>Option C — Custom Domain (Cloudflare Zero-Trust):</strong> Enter your domain &amp; Cloudflare Access details inside <strong>🩺 Health → Advanced</strong>. When running a long-lived Cloudflare Named Tunnel on Windows, we recommend adding <code>--protocol http2</code> for maximum uptime.</li>
     </ul>
 
     <h2>30fps Hardware H.264 Acceleration</h2>
