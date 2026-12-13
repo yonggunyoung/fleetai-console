@@ -1,26 +1,61 @@
-# ⚡ FleetAI Console v1.0.0
+# 🚀 FleetAI Console v1.0.2
 
 **Self-Hosted Multi-PC AI Coding Agent Fleet & 30fps H.264 Zero-Trust Remote Control for Windows.**
 
-## Quick Start (30 Seconds)
-1. Run **`FleetAI_Console_Setup_v1.0.0.exe`** (or extract `FleetAI_Console_Portable_v1.0.0.zip` and double-click `FleetAI_Console.exe`).
-2. Your browser opens automatically at `http://127.0.0.1:8780`.
-3. Choose your local Owner Passcode (6+ characters) on the First-Run Setup screen.
-4. Click **🩺 Health** in the topbar to verify H.264 video acceleration, detected AI CLIs (`claude`, `codex`, `agy`, `gemini`), and optionally configure Cloudflare Zero-Trust for mobile/anywhere access.
-5. Add remote PCs via **＋ PC**: download the auto-generated `FleetAgent_<id>.zip` (contains standalone `FleetAI_Agent.exe` — zero Python required) and double-click `Install_And_Start_Agent.bat` on the target PC.
+[🇺🇸 English Landing](https://yonggunyoung.github.io/fleetai-console/?lang=en) · [🇰🇷 한국어 소개 페이지](https://yonggunyoung.github.io/fleetai-console/?lang=ko) · [🇯🇵 日本語公式ページ](https://yonggunyoung.github.io/fleetai-console/?lang=ja) · [⬇️ Free 2-PC Download (v1.0.2)](https://github.com/yonggunyoung/fleetai-console/releases/tag/v1.0.2) · [💎 Microsoft Store (33% Launch Promo · $39.99 Lifetime)](https://apps.microsoft.com/detail/9NDLZSFL340R)
 
-## Plans & License Activation
-- **Free ($0 forever)**: Up to **2 PCs**, 30fps H.264 Remote Desktop, AI Session Studio, Voice AI, Local Zero-Trust Hub.
-- **Pro ($79 Lifetime / $14 Monthly)**: **Unlimited PCs**, Multi-Screen Grid, Broadcast Commander + Auto-Fallback, and Agent / Muse REST & SSE API (`/api/muse/*`, `/docs/muse`).
-- To activate: click **💎 Free** in the topbar → paste your license key (`FLEET-PRO-...`, Lemon Squeezy, or Gumroad key) → click **Activate Key**.
+---
 
-## Security Architecture
-- Local Hub binds strictly to **`127.0.0.1`** (zero LAN/WAN ports opened).
-- Optional **Cloudflare Access RS256 JWT** verification + Service Token allowlist.
+## 🇺🇸 English — Stop Paying $1,800+ for Remote Desktop Subscriptions
+
+Control **all your Windows PCs + AI coding agents (`Claude Code`, `Codex`, `Antigravity`, `Gemini CLI`)** from one self-hosted console & phone PWA — with **zero monthly relay fees**, **zero open firewall ports**, and **zero domain purchase required**.
+
+### What's New in v1.0.2
+- **30fps Hardware H.264 Remote Control** (NVENC / QSV / AMF + WebCodecs) + Multi-Screen Fleet Grid
+- **Zero-Duplicate Mobile Input Engine**: fixed 2-row dock (no horizontal scrolling), one-hand keyboard, paired `↺`/`↻` browser navigation, zero double-character or Backspace bugs
+- **Multi-PC AI Agent Studio & Voice Commander**: inspect live sessions, broadcast tasks across every online PC, auto-fallback on quota errors, and control via REST/SSE API (`/api/muse/*`, `/docs/muse`)
+- **Zero-Domain 1-Click HTTPS Access**: generate an encrypted Quick Tunnel URL in 3 seconds, or connect free fixed Tailscale HTTPS / custom Cloudflare Access RS256
+
+### Pricing (No Subscription Trap)
+| Plan | Price | Included |
+|---|---|---|
+| **Free Edition** | **$0 Forever** | Up to **2 PCs**, 30fps H.264 Remote, AI Session Studio, Voice AI, 1-Click HTTPS |
+| **Pro Lifetime (MS Store Launch)** | **$39.99 Once** *(33% OFF, reg. $59.99)* | **Unlimited PCs**, Multi-Screen Grid, Broadcast + Auto-Fallback, Agent REST/SSE API, all v1.x updates |
+
+### Quick Start (30 Seconds)
+1. Download **[FleetAI_Console_Setup_v1.0.2.exe](https://github.com/yonggunyoung/fleetai-console/releases/download/v1.0.2/FleetAI_Console_Setup_v1.0.2.exe)** (or Portable ZIP — no Python required).
+2. Browser opens at `http://127.0.0.1:8780` → create your local Owner Passcode.
+3. Open **🩺 Health** → click **🚀 Generate 1-Click Link** to control from your phone immediately.
+4. Click **＋ PC** to export standalone `FleetAI_Agent.exe` for any additional Windows PC.
+
+---
+
+## 🇰🇷 한국어 — 팀뷰어·리모트뷰 월 구독료 끝! 멀티 PC AI 통합 관제 & 30fps 초저지연 원격
+
+집·사무실 여러 대의 Windows PC와 **Claude Code · Codex · Antigravity · Gemini CLI** 세션을 스마트폰·브라우저 한 화면에서 바로 제어하세요.
+- **2대까지 영구 무료** ([v1.0.2 설치파일 바로 받기](https://github.com/yonggunyoung/fleetai-console/releases/download/v1.0.2/FleetAI_Console_Setup_v1.0.2.exe)) — Python 설치 불필요, 30초 완료
+- **도메인·포트포워딩 불필요**: 콘솔 상단 `🩺 Health` → `🚀 1-Click 링크 생성` 클릭만으로 암호화 HTTPS 폰 접속 즉시 완성 (무료 고정 Tailscale HTTPS 지원)
+- **모바일 중복 입력 0%**: 2단 고정 도크, 한손 키보드, `↺`/`↻` 뒤로·앞으로, 백스페이스 완벽 동기화
+- **Pro 평생소장판**: Microsoft Store 14일 런칭 **33% 특가 `$39.99` (정가 `$59.99`, 월구독 0원)** — 무제한 PC · 멀티화면 그리드 · 전 PC 일괄지시 · Agent REST/SSE API
+
+👉 **[한국어 공식 페이지 보기](https://yonggunyoung.github.io/fleetai-console/?lang=ko)**
+
+---
+
+## 🇯🇵 日本語 — 月額サブスク不要！買い切りマルチPC AI統合コンソール & 30fps超低遅延リモート
+
+複数のWindows PCと **Claude Code・Codex・Antigravity・Gemini CLI** セッションを、スマホ・ブラウザ1画面から一括操作できます。
+- **2台まで永久無料** ([v1.0.2 インストーラーをダウンロード](https://github.com/yonggunyoung/fleetai-console/releases/download/v1.0.2/FleetAI_Console_Setup_v1.0.2.exe)) — Python不要・30秒導入
+- **独自ドメイン・ポート開放不要**: コンソール上部 `🩺 Health` から1クリックで暗号化HTTPSリンクを即発行（無料Tailscale HTTPS / Cloudflare Zero-Trust対応）
+- **スマホ入力の重複・BS不具合を完全解消**: スライド不要2段ドック・片手キーボード・`↺`/`↻` 戻る/進む
+- **Pro 買い切りライセンス**: Microsoft Store 発売記念 **33% OFF `$39.99`（定価 `$59.99`・月額0円）** — PC台数無制限・マルチ画面グリッド・全PC一括指示・Agent REST/SSE API
+
+👉 **[日本語公式ページを見る](https://yonggunyoung.github.io/fleetai-console/?lang=ja)**
+
+---
+
+## 🛡️ Security & Privacy Architecture
+- Local Hub binds strictly to **`127.0.0.1`** (zero LAN/WAN ports opened; zero relay servers owned by us).
 - **scrypt** salted passcode + 5-attempt brute-force lockout + `HttpOnly / SameSite=Strict` signed cookies.
 - Outbound remote agents authenticated with **256-bit HMAC-SHA256** + ±90s replay protection.
-- Immutable audit log stored locally at `%LOCALAPPDATA%\FleetAI_Console\logs\audit.jsonl`.
-
-## Data & Uninstall
-- All user data is stored cleanly in `%LOCALAPPDATA%\FleetAI_Console`.
-- Uninstall anytime from Windows *Installed Apps* (zero leftover system services or Python installations).
+- Optional **Cloudflare Access RS256 JWT** verification + immutable local audit log (`%LOCALAPPDATA%\FleetAI_Console\logs\audit.jsonl`).

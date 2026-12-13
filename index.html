@@ -272,7 +272,7 @@
             </video>
             <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 14px;background:rgba(10,16,30,0.95);border-top:1px solid var(--border);font-size:12.5px;color:#cbd5e1;">
               <span data-t="vid_cap">🎬 Official Product Demo (1920×1080 · EN Voiceover) — Multi-PC AI Studio + 30fps H.264 Remote + Zero-Domain Phone Access</span>
-              <a href="./promo-shorts-9x16.mp4" download style="color:#fbbf24;font-weight:700;" data-t="vid_dl">📱 Download 9:16 Vertical Promo Video</a>
+              <a id="shortsDlLink" href="./promo-shorts-9x16.mp4" download style="color:#fbbf24;font-weight:700;" data-t="vid_dl">📱 Download 9:16 Vertical Promo Video</a>
             </div>
           </div>
           <div class="arch-grid">
@@ -579,20 +579,73 @@
         q5_t: '최초 실행 시 Windows SmartScreen 경고가 뜨면 어떻게 하나요?',
         q5_d: '초기 v1.0 인디 배포판은 EV 코드서명 전 단계로 SmartScreen 안내가 뜰 수 있습니다. "추가 정보 → 실행"으로 진행하며, 모든 배포 파일은 SHA-256 해시로 무결성 검증이 가능합니다.'
       };
+      const JA = {
+        nav_feat: '主要機能', nav_cmp: '比較', nav_price: '料金', nav_cta: '今すぐ開始',
+        live_bar_txt: '🎉 Microsoft Store 発売記念！14日間 33%OFF 特価 ($59.99 → $39.99 買い切り・月額なし)',
+        live_bar_cta: '発売特価で購入 ($39.99) →',
+        eyebrow: '⚡ v1.0.2 Windows 単体インストーラー · MS Store · Python不要・ドメイン不要',
+        hero_h1: '複数PCと <span class="grad">AIコーディングエージェント</span> を1つのZero-Trustコンソールで統合制御',
+        hero_sub: '複数Windows PC上の Claude Code・Codex・Antigravity・Gemini セッション管理から、30fps H.264 超低遅延リモート操作、ドメイン不要の1クリック外部接続、音声AI、REST/SSE APIまで。月額サーバー維持費ゼロ。',
+        hero_ms: '🪟 Microsoft Store 正規版を購入 (SmartScreen警告なし)',
+        hero_pro: '💎 Pro 買い切りライセンス ($39.99 発売特価 · 定価 $59.99)',
+        hero_free: '⬇️ 無料ダウンロード (2台まで永久無料)',
+        t1: '✅ 月額リレーサーバー費 ¥0', t2: '✅ Windows 1クリック導入 (.exe)',
+        t3: '✅ Cloudflare Zero-Trust / Tailscale対応', t4: '✅ 14日間返金保証',
+        vid_cap: '🎬 公式デモ動画 (1920×1080) — マルチPC AIスタジオ + 30fpsリモート + ドメイン不要スマホ接続',
+        vid_dl: '📱 9:16 縦型ショート動画ダウンロード',
+        a1: '仮想マウス、重複なし2段固定ドック、片手キーボード、音声AI、全PC稼働ステータスをスマホからネイティブ感覚で操作。',
+        a2: '127.0.0.1 専用バインド。scryptパスコード、5回ロック、監査ログ、30fps H.264 WebCodecs、Agent APIをローカル完結。',
+        a3: 'Python不要の FleetAI_Agent.exe ZIP展開だけで30秒接続。アウトバウンドWSS + HMAC-SHA256暗号化。',
+        f_h2: 'マルチPC AI開発者・自動化運用者のための専用コンソール',
+        f_sub: 'リモートアプリとSSHと各PCのAIチャット画面を行き来する非効率を終わらせましょう。',
+        f1_t: '統合 AI エージェントスタジオ', f1_d: 'Claude Code・Codex・Antigravity・Gemini CLI の実セッションを1画面で閲覧・再開・成果物確認まで完結。',
+        f2_t: '30fps ハードウェア H.264 超低遅延リモート', f2_d: 'NVENC/QSV/AMFハードウェアエンコード + WebCodecs、重複入力ゼロのスマホIME、マルチ画面同時操作。',
+        f3_t: '全PC一括指示 & 自動フォールバック', f3_d: 'オンライン全PCのAIセッションをキーワード検索して同時指示。上限エラー時は別アカウント/エンジンへ自動切替。',
+        f4_t: 'Agent / Muse REST & SSE API', f4_d: '外部AIボットや自動化スクリプトからスコープ付きBearerトークンでチャット/音声指示と目標進捗を監視可能。',
+        f5_t: 'Zero-Trust セルフホスト保護', f5_d: '外部ポート開放ゼロ、Cloudflare Access RS256検証、scryptパスコード、HMAC-SHA256認証、改ざん防止監査ログ。',
+        f6_t: 'ドメイン不要 1クリック外部接続 & 自己診断', f6_d: '独自ドメイン購入は不要！1クリック無料HTTPS(Quick Tunnel)、無料固定Tailscale HTTPS、独自Cloudflareに即対応。',
+        c_h2: '従来のリモート操作ツールと決定的に違う理由',
+        c_sub: 'TeamViewerはAIセッションを理解せず、CLIツールは緊急時のWindows GUI操作ができません。',
+        ct_feat: '機能比較', cr1: 'マルチAIセッション直接制御 (Claude/Codex/AGY/Gemini)', cr2: '30fps H.264 GUIリモート + スマホ最適化入力',
+        cr3: '全PC一括指示 + 外部 Agent REST/SSE API', cr4: 'データ保護 & 中継サーバー', cr5: 'PC 5台構成のコスト',
+        p_h2: 'シンプルで明快な買い切り料金',
+        p_sub: 'まずは2台まで永久無料で試用可能。Proは月額なしの1回払いで永久利用できます。',
+        p0_d: 'メインハブ + リモートPC 1台まで期限なしで無料体験。', p0_b: '無料版ダウンロード',
+        p1_d: '1回払いでPC台数無制限・v1.x全アップデートを永久利用。', p1_b: 'Pro 買い切り版を購入 →',
+        p2_d: '気軽な月額プランですべてのPro機能を即利用。', p2_b: '月額プランを開始',
+        p3_d: '開発チーム・自動化スタジオ向けマルチハブ構成。', p3_b: 'Team プランを選択',
+        q_h2: 'よくある質問 (FAQ)',
+        q1_t: 'PythonやNode.jsの事前インストールは必要ですか？',
+        q1_d: '不要です！単体Windowsインストーラー(.exe)とポータブルZIPで提供され、子PC用エージェントもPythonなしで動作します。',
+        q2_t: 'スマホから外出先で接続するために独自ドメインが必要ですか？',
+        q2_d: '不要です！コンソール上部の 🩺 Health から「1-Click Link」を押すだけで無料HTTPSリンクが即生成されます。固定URLが必要なら無料のTailscaleも利用できます。',
+        q3_t: '購入後のProライセンスはどう有効化しますか？',
+        q3_d: 'Microsoft Store版はインストール直後からProが自動有効化されます。直販キーは上部の 💎 Free ボタンに貼り付けるだけで即解放されます。',
+        q4_t: '画面映像やAIチャット内容が外部サーバーに保存されますか？',
+        q4_d: '一切ありません。100%ご自身のPCのみで動作し、開発者サーバーへデータや映像が通過することはゼロです。',
+        q5_t: '初回起動時にWindows SmartScreen警告が出た場合は？',
+        q5_d: 'GitHub直販インディー版ではSmartScreenが表示される場合があります。「詳細情報 → 実行」で起動でき、全ファイルはSHA-256で検証可能です。'
+      };
       const EN = {};
       document.querySelectorAll('[data-t]').forEach((el) => { EN[el.getAttribute('data-t')] = el.innerHTML; });
-      let cur = (navigator.language || '').toLowerCase().startsWith('ko') ? 'ko' : 'en';
+      const urlLang = (new URLSearchParams(location.search).get('lang') || '').toLowerCase();
+      const navLang = (navigator.language || '').toLowerCase();
+      let cur = ['en', 'ko', 'ja'].includes(urlLang)
+        ? urlLang
+        : (navLang.startsWith('ko') ? 'ko' : (navLang.startsWith('ja') ? 'ja' : 'en'));
       function applyLang(l) {
         cur = l;
         document.documentElement.lang = l;
-        const map = l === 'ko' ? KO : EN;
+        const map = l === 'ko' ? KO : (l === 'ja' ? JA : EN);
         document.querySelectorAll('[data-t]').forEach((el) => {
           const k = el.getAttribute('data-t');
           if (map[k]) el.innerHTML = map[k];
         });
-        document.getElementById('langBtn').textContent = l === 'ko' ? '🌐 English' : '🌐 한국어';
+        document.getElementById('langBtn').textContent = l === 'en' ? '🌐 한국어' : (l === 'ko' ? '🌐 日本語' : '🌐 English');
+        const sdl = document.getElementById('shortsDlLink');
+        if (sdl) sdl.setAttribute('href', l === 'ko' ? './promo-shorts-9x16-kr.mp4' : (l === 'ja' ? './promo-shorts-9x16-jp.mp4' : './promo-shorts-9x16.mp4'));
       }
-      document.getElementById('langBtn').onclick = () => applyLang(cur === 'ko' ? 'en' : 'ko');
+      document.getElementById('langBtn').onclick = () => applyLang(cur === 'en' ? 'ko' : (cur === 'ko' ? 'ja' : 'en'));
       applyLang(cur);
     })();
   </script>
