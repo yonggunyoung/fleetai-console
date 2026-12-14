@@ -9,4 +9,7 @@ window.FLEETAI_SALES_CONFIG = {
   teamMonthlyUrl: '#pricing',
   kmongUrl: '',
   supportUrl: './support.html',
+  analyticsNamespace: 'fleetai-console-prod',
+  ga4MeasurementId: '',
+  cfBeaconToken: '',
 };

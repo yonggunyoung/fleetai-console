@@ -512,9 +512,74 @@
         if (cta) cta.href = cfg.msStoreUrl;
         if (bar) bar.classList.remove('hidden');
       }
+      // Privacy-first, zero-cookie real-time funnel & UTM attribution (no PII stored)
+      const AN_NS = cfg.analyticsNamespace || 'fleetai-console-prod';
+      const urlParams = new URLSearchParams(location.search);
+      const isBot = /bot|crawl|spider|slurp|headless|lighthouse|preview/i.test(navigator.userAgent || '');
+      const noTrack = urlParams.get('notrack') === '1' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+
+      function detectSource() {
+        const rawUtm = (urlParams.get('utm_source') || urlParams.get('src') || '').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 24);
+        if (rawUtm) return rawUtm;
+        const ref = (document.referrer || '').toLowerCase();
+        if (!ref) return 'direct';
+        if (ref.includes('youtube.com') || ref.includes('youtu.be')) return 'ref_youtube';
+        if (ref.includes('threads.com') || ref.includes('threads.net')) return 'ref_threads';
+        if (ref.includes('github.com')) return 'ref_github';
+        if (ref.includes('reddit.com') || ref.includes('redd.it')) return 'ref_reddit';
+        if (ref.includes('news.ycombinator.com')) return 'ref_hn';
+        if (ref.includes('hada.io')) return 'ref_geeknews';
+        if (ref.includes('disquiet.io')) return 'ref_disquiet';
+        if (ref.includes('zenn.dev')) return 'ref_zenn';
+        if (ref.includes('qiita.com')) return 'ref_qiita';
+        if (ref.includes('t.co') || ref.includes('x.com') || ref.includes('twitter.com')) return 'ref_x';
+        if (ref.includes('google.')) return 'ref_google';
+        if (ref.includes('naver.com')) return 'ref_naver';
+        return 'ref_other';
+      }
+      const trafficSource = detectSource();
+
+      function hitCounter(key) {
+        if (isBot || noTrack || !AN_NS || !key) return;
+        const safe = String(key).toLowerCase().replace(/[^a-z0-9_-]/g, '_').slice(0, 48);
+        try {
+          fetch(`https://abacus.jasoncameron.dev/hit/${encodeURIComponent(AN_NS)}/${encodeURIComponent(safe)}`, {
+            method: 'GET', mode: 'cors', keepalive: true,
+          }).catch(() => {});
+        } catch {}
+      }
+
+      // Optional GA4 / Cloudflare Web Analytics auto-loader via checkout-config.js
+      if (!noTrack && cfg.ga4MeasurementId) {
+        const s = document.createElement('script');
+        s.async = true;
+        s.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(cfg.ga4MeasurementId)}`;
+        document.head.appendChild(s);
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () { window.dataLayer.push(arguments); };
+        window.gtag('js', new Date());
+        window.gtag('config', cfg.ga4MeasurementId);
+      }
+      if (!noTrack && cfg.cfBeaconToken) {
+        const s = document.createElement('script');
+        s.defer = true;
+        s.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+        s.setAttribute('data-cf-beacon', JSON.stringify({ token: cfg.cfBeaconToken }));
+        document.head.appendChild(s);
+      }
+
       function trackOutbound(evName, val) {
-        try { if (typeof gtag === 'function') gtag('event', evName, { value: val, currency: 'USD' }); } catch {}
+        try { if (typeof gtag === 'function') gtag('event', evName, { value: val, currency: 'USD', traffic_source: trafficSource }); } catch {}
         try { if (typeof fbq === 'function') fbq('track', val > 0 ? 'InitiateCheckout' : 'Lead', { content_name: 'FleetAI Console', value: val, currency: 'USD' }); } catch {}
+        if (evName === 'click_download_free') {
+          hitCounter('click_free_dl');
+          hitCounter(`click_free_src_${trafficSource}`);
+        } else if (evName === 'click_buy_pro') {
+          hitCounter('click_pro_store');
+          hitCounter(`click_pro_src_${trafficSource}`);
+        } else if (evName === 'click_shorts_dl') {
+          hitCounter('click_shorts_dl');
+        }
       }
       ['heroMsStoreBtn', 'heroProBtn', 'planLifeBtn', 'livePromoCta'].forEach((id) => {
         const el = document.getElementById(id);
@@ -524,6 +589,15 @@
         const el = document.getElementById(id);
         if (el) el.addEventListener('click', () => trackOutbound('click_download_free', 0));
       });
+      const shortsDlEl = document.getElementById('shortsDlLink');
+      if (shortsDlEl) shortsDlEl.addEventListener('click', () => trackOutbound('click_shorts_dl', 0));
+      const demoVidEl = document.querySelector('video');
+      if (demoVidEl) {
+        let vidTracked = false;
+        demoVidEl.addEventListener('volumechange', () => {
+          if (!vidTracked && !demoVidEl.muted) { vidTracked = true; hitCounter('click_video_unmute'); }
+        });
+      }
       setHref('heroProBtn', cfg.proLifetimeUrl || '#pricing');
       setHref('heroFreeBtn', cfg.freeDownloadUrl || '#pricing');
       setHref('planFreeBtn', cfg.freeDownloadUrl || '#pricing');
@@ -647,6 +721,19 @@
       }
       document.getElementById('langBtn').onclick = () => applyLang(cur === 'en' ? 'ko' : (cur === 'ko' ? 'ja' : 'en'));
       applyLang(cur);
+      // Session-deduped landing pageview + language + UTM/referrer hit
+      try {
+        if (!sessionStorage.getItem('fleetai_pv_logged')) {
+          sessionStorage.setItem('fleetai_pv_logged', '1');
+          hitCounter('pv_total');
+          hitCounter(`pv_lang_${cur}`);
+          hitCounter(`pv_src_${trafficSource}`);
+        }
+      } catch {
+        hitCounter('pv_total');
+        hitCounter(`pv_lang_${cur}`);
+        hitCounter(`pv_src_${trafficSource}`);
+      }
     })();
   </script>
 </body>

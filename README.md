@@ -2,7 +2,7 @@
 
 **Self-Hosted Multi-PC AI Coding Agent Fleet & 30fps H.264 Zero-Trust Remote Control for Windows.**
 
-[🇺🇸 English Landing](https://yonggunyoung.github.io/fleetai-console/?lang=en) · [🇰🇷 한국어 소개 페이지](https://yonggunyoung.github.io/fleetai-console/?lang=ko) · [🇯🇵 日本語公式ページ](https://yonggunyoung.github.io/fleetai-console/?lang=ja) · [⬇️ Free 2-PC Download (v1.0.2)](https://github.com/yonggunyoung/fleetai-console/releases/tag/v1.0.2) · [💎 Microsoft Store (33% Launch Promo · $39.99 Lifetime)](https://apps.microsoft.com/detail/9NDLZSFL340R)
+[🇺🇸 English Landing](https://yonggunyoung.github.io/fleetai-console/?lang=en&utm_source=github) · [🇰🇷 한국어 소개 페이지](https://yonggunyoung.github.io/fleetai-console/?lang=ko&utm_source=github) · [🇯🇵 日本語公式ページ](https://yonggunyoung.github.io/fleetai-console/?lang=ja&utm_source=github) · [⬇️ Free 2-PC Download (v1.0.2)](https://github.com/yonggunyoung/fleetai-console/releases/tag/v1.0.2) · [💎 Microsoft Store (33% Launch Promo · $39.99 Lifetime)](https://apps.microsoft.com/detail/9NDLZSFL340R)
 
 ---
 
@@ -38,7 +38,7 @@ Control **all your Windows PCs + AI coding agents (`Claude Code`, `Codex`, `Anti
 - **모바일 중복 입력 0%**: 2단 고정 도크, 한손 키보드, `↺`/`↻` 뒤로·앞으로, 백스페이스 완벽 동기화
 - **Pro 평생소장판**: Microsoft Store 14일 런칭 **33% 특가 `$39.99` (정가 `$59.99`, 월구독 0원)** — 무제한 PC · 멀티화면 그리드 · 전 PC 일괄지시 · Agent REST/SSE API
 
-👉 **[한국어 공식 페이지 보기](https://yonggunyoung.github.io/fleetai-console/?lang=ko)**
+👉 **[한국어 공식 페이지 보기](https://yonggunyoung.github.io/fleetai-console/?lang=ko&utm_source=github)**
 
 ---
 
@@ -50,7 +50,7 @@ Control **all your Windows PCs + AI coding agents (`Claude Code`, `Codex`, `Anti
 - **スマホ入力の重複・BS不具合を完全解消**: スライド不要2段ドック・片手キーボード・`↺`/`↻` 戻る/進む
 - **Pro 買い切りライセンス**: Microsoft Store 発売記念 **33% OFF `$39.99`（定価 `$59.99`・月額0円）** — PC台数無制限・マルチ画面グリッド・全PC一括指示・Agent REST/SSE API
 
-👉 **[日本語公式ページを見る](https://yonggunyoung.github.io/fleetai-console/?lang=ja)**
+👉 **[日本語公式ページを見る](https://yonggunyoung.github.io/fleetai-console/?lang=ja&utm_source=github)**
 
 ---
 
