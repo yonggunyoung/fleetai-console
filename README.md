@@ -2,7 +2,7 @@
 
 **Self-Hosted Multi-PC AI Coding Agent Fleet & 30fps H.264 Zero-Trust Remote Control for Windows.**
 
-[🇺🇸 English Landing](https://yonggunyoung.github.io/fleetai-console/?lang=en&utm_source=github) · [🇰🇷 한국어 소개 페이지](https://yonggunyoung.github.io/fleetai-console/?lang=ko&utm_source=github) · [🇯🇵 日本語公式ページ](https://yonggunyoung.github.io/fleetai-console/?lang=ja&utm_source=github) · [⬇️ Free 2-PC Download (v1.0.2)](https://github.com/yonggunyoung/fleetai-console/releases/tag/v1.0.2) · [💎 Get Pro Lifetime (33% Launch Promo · $39.99)](https://yonggunyoung.github.io/fleetai-console/?lang=en&utm_source=github&buy=pro)
+[🇺🇸 English Landing](https://yonggunyoung.github.io/fleetai-console/?lang=en&utm_source=github) · [🇰🇷 한국어 소개 페이지](https://yonggunyoung.github.io/fleetai-console/?lang=ko&utm_source=github) · [🇯🇵 日本語公式ページ](https://yonggunyoung.github.io/fleetai-console/?lang=ja&utm_source=github) · [⬇️ Free 2-PC Download (v1.0.2)](https://github.com/yonggunyoung/fleetai-console/releases/tag/v1.0.2) · [💎 Buy Pro Lifetime ($39.99 · 33% Launch Promo)](https://yonggun6.gumroad.com/l/fleetai-pro)
 
 ---
 
@@ -20,7 +20,7 @@ Control **all your Windows PCs + AI coding agents (`Claude Code`, `Codex`, `Anti
 | Plan | Price | Included | Get Started |
 |---|---|---|---|
 | **Free Edition** | **$0 Forever** | Up to **2 PCs**, 30fps H.264 Remote, AI Session Studio, Voice AI, 1-Click HTTPS | [Download v1.0.2 (.exe)](https://github.com/yonggunyoung/fleetai-console/releases/download/v1.0.2/FleetAI_Console_Setup_v1.0.2.exe) |
-| **Pro Lifetime (Launch 33% OFF)** | **$39.99 Once** *(reg. $59.99)* | **Unlimited PCs**, Multi-Screen Grid, Broadcast + Auto-Fallback, Agent REST/SSE API, all v1.x updates | [Get Pro Lifetime ($39.99)](https://yonggunyoung.github.io/fleetai-console/?lang=en&utm_source=github&buy=pro) |
+| **Pro Lifetime (Launch 33% OFF)** | **$39.99 Once** *(reg. $59.99)* | **Unlimited PCs**, Multi-Screen Grid, Broadcast + Auto-Fallback, Agent REST/SSE API, all v1.x updates | [💳 Buy Pro Lifetime ($39.99)](https://yonggun6.gumroad.com/l/fleetai-pro) |
 
 ### Quick Start (30 Seconds)
 1. Download **[FleetAI_Console_Setup_v1.0.2.exe](https://github.com/yonggunyoung/fleetai-console/releases/download/v1.0.2/FleetAI_Console_Setup_v1.0.2.exe)** (or Portable ZIP — no Python required).
@@ -39,7 +39,7 @@ Control **all your Windows PCs + AI coding agents (`Claude Code`, `Codex`, `Anti
 - **모바일 중복 입력 0%**: 2단 고정 도크, 한손 키보드, `↺`/`↻` 뒤로·앞으로, 백스페이스 완벽 동기화
 - **Pro 평생소장판**: 출시 **33% 특가 `$39.99` (정가 `$59.99`, 월구독 0원)** — 무제한 PC · 멀티화면 그리드 · 전 PC 일괄지시 · Agent REST/SSE API
 
-👉 **[한국어 공식 페이지 보기](https://yonggunyoung.github.io/fleetai-console/?lang=ko&utm_source=github)** · **[💎 Pro 33% 특가 신청하기](https://yonggunyoung.github.io/fleetai-console/?lang=ko&utm_source=github&buy=pro)**
+👉 **[한국어 공식 페이지 보기](https://yonggunyoung.github.io/fleetai-console/?lang=ko&utm_source=github)** · **[💳 Pro 33% 특가 즉시 결제 ($39.99)](https://yonggun6.gumroad.com/l/fleetai-pro)**
 
 ---
 
@@ -51,7 +51,7 @@ Control **all your Windows PCs + AI coding agents (`Claude Code`, `Codex`, `Anti
 - **スマホ入力の重複・BS不具合を完全解消**: スライド不要2段ドック・片手キーボード・`↺`/`↻` 戻る/進む
 - **Pro 買い切りライセンス**: 発売記念 **33% OFF `$39.99`（定価 `$59.99`・月額0円）** — PC台数無制限・マルチ画面グリッド・全PC一括指示・Agent REST/SSE API
 
-👉 **[日本語公式ページを見る](https://yonggunyoung.github.io/fleetai-console/?lang=ja&utm_source=github)** · **[💎 Pro 33%OFF 特価申込](https://yonggunyoung.github.io/fleetai-console/?lang=ja&utm_source=github&buy=pro)**
+👉 **[日本語公式ページを見る](https://yonggunyoung.github.io/fleetai-console/?lang=ja&utm_source=github)** · **[💳 Pro 33%OFF 即時購入 ($39.99)](https://yonggun6.gumroad.com/l/fleetai-pro)**
 
 ---
 

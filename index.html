@@ -291,8 +291,8 @@
 </head>
 <body>
   <div id="livePromoBar" class="live-promo-bar hidden">
-    <span data-t="live_bar_txt">🎉 LIVE on Microsoft Store! 14-Day Launch Promo: 33% OFF ($59.99 → $39.99 Lifetime · Zero Subscriptions)</span>
-    <a id="livePromoCta" href="https://apps.microsoft.com/detail/9NDLZSFL340R" target="_blank" rel="noopener" data-t="live_bar_cta">Buy Now ($39.99) →</a>
+    <span data-t="live_bar_txt">🎉 Launch Promo LIVE: 33% OFF ($59.99 → $39.99 Lifetime · Zero Subscriptions · Instant Key Delivery)</span>
+    <a id="livePromoCta" href="https://yonggun6.gumroad.com/l/fleetai-pro" target="_blank" rel="noopener" data-t="live_bar_cta">Buy Now ($39.99) →</a>
   </div>
   <header>
     <div class="container nav">
@@ -642,10 +642,15 @@
 
       if (isMsLive) {
         const msBtn = document.getElementById('heroMsStoreBtn');
-        if (msBtn) { msBtn.href = cfg.msStoreUrl; msBtn.classList.remove('hidden'); }
+        if (msBtn) { msBtn.href = cfg.msStoreUrl; msBtn.target = '_blank'; msBtn.rel = 'noopener'; msBtn.classList.remove('hidden'); }
         const bar = document.getElementById('livePromoBar');
         const cta = document.getElementById('livePromoCta');
         if (cta) cta.href = cfg.msStoreUrl;
+        if (bar) bar.classList.remove('hidden');
+      } else if (directCheckout) {
+        const bar = document.getElementById('livePromoBar');
+        const cta = document.getElementById('livePromoCta');
+        if (cta) { cta.href = directCheckout; cta.target = '_blank'; cta.rel = 'noopener'; }
         if (bar) bar.classList.remove('hidden');
       }
       // Privacy-first, zero-cookie real-time funnel & UTM attribution (no PII stored)
@@ -723,8 +728,10 @@
       setHref('planFreeBtn', cfg.freeDownloadUrl || '#pricing');
       setHref('ordFreeBridgeBtn', cfg.freeDownloadUrl || '#pricing');
       if (liveProLifetimeUrl) {
-        setHref('heroProBtn', liveProLifetimeUrl);
-        setHref('planLifeBtn', liveProLifetimeUrl);
+        ['heroProBtn', 'planLifeBtn'].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) { el.href = liveProLifetimeUrl; el.target = '_blank'; el.rel = 'noopener'; }
+        });
       }
       if (liveProMonthlyUrl) setHref('planMoBtn', liveProMonthlyUrl);
       if (liveTeamUrl) setHref('planTeamBtn', liveTeamUrl);
@@ -846,7 +853,7 @@
         });
       }
       bindProCta('heroMsStoreBtn', 'lifetime', isMsLive ? cfg.msStoreUrl : '');
-      bindProCta('livePromoCta', 'lifetime', isMsLive ? cfg.msStoreUrl : '');
+      bindProCta('livePromoCta', 'lifetime', isMsLive ? cfg.msStoreUrl : directCheckout);
       bindProCta('heroProBtn', 'lifetime', liveProLifetimeUrl);
       bindProCta('planLifeBtn', 'lifetime', liveProLifetimeUrl);
       bindProCta('planMoBtn', 'monthly', liveProMonthlyUrl);
@@ -870,8 +877,8 @@
 
       const KO = {
         nav_feat: '핵심 기능', nav_cmp: '경쟁 비교', nav_price: '가격 안내', nav_cta: '지금 시작',
-        live_bar_txt: '🎉 Microsoft Store 정식 출시! 14일 런칭 33% 특가 ($59.99 → $39.99 평생소장 · 월구독 없음)',
-        live_bar_cta: '런칭 특가 구매 ($39.99) →',
+        live_bar_txt: '🎉 런칭 33% 특가 오픈! ($59.99 → $39.99 평생소장 · 월구독 0원 · 결제 즉시 Pro 키 자동 발급)',
+        live_bar_cta: '런칭 특가 바로 결제 ($39.99) →',
         eyebrow: '⚡ v1.0.2 Windows 독립 설치판 · MS Store · Python·도메인 불필요',
         hero_h1: '모든 PC와 <span class="grad">AI 코딩 에이전트</span>를 단 하나의 Zero-Trust 콘솔로 통합 제어',
         hero_sub: '여러 대의 Windows PC에서 돌아가는 Claude Code·Codex·Antigravity·Gemini 세션 관리부터 30fps H.264 초저지연 원격제어, 도메인 없는 1클릭 폰 접속, 음성 AI, 외부 Agent API까지. 중계 서버 유지비 0원.',
@@ -935,7 +942,7 @@
       };
       const JA = {
         nav_feat: '主要機能', nav_cmp: '比較', nav_price: '料金', nav_cta: '今すぐ開始',
-        live_bar_txt: '🎉 Microsoft Store 発売記念！14日間 33%OFF 特価 ($59.99 → $39.99 買い切り・月額なし)',
+        live_bar_txt: '🎉 発売記念 33%OFF 特価オープン！（$59.99 → $39.99 買い切り・月額なし・即時キー発行）',
         live_bar_cta: '発売特価で購入 ($39.99) →',
         eyebrow: '⚡ v1.0.2 Windows 単体インストーラー · MS Store · Python不要・ドメイン不要',
         hero_h1: '複数PCと <span class="grad">AIコーディングエージェント</span> を1つのZero-Trustコンソールで統合制御',
