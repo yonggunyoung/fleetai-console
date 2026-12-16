@@ -188,13 +188,77 @@
     .live-promo-bar a {
       background: #fff; color: #04131c; padding: 3px 11px; border-radius: 99px; font-size: 12.5px; font-weight: 800;
     }
+    /* Screenshot Proof Gallery */
+    .shot-grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 16px;
+    }
+    .shot-card {
+      background: rgba(6, 11, 20, 0.9); border: 1px solid var(--border); border-radius: 12px;
+      overflow: hidden; cursor: zoom-in; transition: border-color .15s ease, transform .15s ease;
+    }
+    .shot-card:hover { border-color: var(--border-hi); transform: translateY(-2px); }
+    .shot-card img { width: 100%; display: block; aspect-ratio: 16/9; object-fit: cover; background: #040710; }
+    .shot-cap { padding: 8px 11px; font-size: 12px; color: #cbd5e1; font-weight: 600; }
+    /* Modal & Lightbox */
+    .modal-bg {
+      position: fixed; inset: 0; z-index: 200; background: rgba(3, 6, 15, 0.82);
+      backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center;
+      padding: 16px; overflow-y: auto;
+    }
+    .modal-box {
+      width: 100%; max-width: 560px; background: linear-gradient(180deg, #10192e, #0a1020);
+      border: 1px solid rgba(56, 189, 248, 0.48); border-radius: 18px; padding: 24px 22px;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.72); position: relative; text-align: left;
+      max-height: 92vh; overflow-y: auto;
+    }
+    .modal-close {
+      position: absolute; top: 14px; right: 14px; width: 32px; height: 32px; border-radius: 8px;
+      border: 1px solid var(--border); background: rgba(15, 23, 42, 0.9); color: #cbd5e1;
+      font-size: 18px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+    }
+    .modal-close:hover { color: #fff; border-color: var(--border-hi); }
+    .modal-badge {
+      display: inline-block; padding: 4px 10px; border-radius: 99px; font-size: 11.5px; font-weight: 800;
+      background: rgba(52, 211, 153, 0.16); color: #6ee7b7; border: 1px solid rgba(52, 211, 153, 0.4);
+      margin-bottom: 10px;
+    }
+    .modal-title { margin: 0 0 6px; font-size: 21px; line-height: 1.25; }
+    .modal-sub { margin: 0 0 14px; font-size: 13.5px; color: var(--sub); }
+    .plan-pills { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 14px; }
+    .plan-pill {
+      padding: 9px 8px; border-radius: 10px; border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.85); color: #cbd5e1; cursor: pointer;
+      font-size: 12px; font-weight: 700; text-align: center; transition: all .15s;
+    }
+    .plan-pill strong { display: block; font-size: 14px; color: #fff; margin-top: 2px; }
+    .plan-pill.active {
+      border-color: rgba(56, 189, 248, 0.85); background: rgba(14, 165, 233, 0.18);
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.35);
+    }
+    .ord-field { margin-bottom: 12px; }
+    .ord-field label { display: block; font-size: 12px; font-weight: 700; color: #cbd5e1; margin-bottom: 5px; }
+    .ord-field input {
+      width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border);
+      background: #060b16; color: #fff; font-size: 13.5px; outline: none;
+    }
+    .ord-field input:focus { border-color: var(--cyan); }
+    .ord-actions { display: flex; flex-direction: column; gap: 9px; margin: 14px 0; }
+    .ord-actions .btn { width: 100%; padding: 11px 14px; font-size: 14px; }
+    .ord-steps {
+      background: rgba(6, 11, 20, 0.82); border: 1px solid var(--border); border-radius: 11px;
+      padding: 11px 13px; font-size: 12.5px; color: #cbd5e1; margin-top: 10px;
+    }
+    .ord-steps ol { margin: 5px 0 0; padding-left: 18px; }
+    .ord-steps li { margin-bottom: 3px; }
+    .ord-guarantee { margin-top: 10px; font-size: 12px; color: var(--sub); text-align: center; }
+    .lb-img { max-width: 92vw; max-height: 86vh; border-radius: 12px; border: 1px solid var(--border-hi); box-shadow: 0 24px 80px rgba(0,0,0,.85); }
     @media (max-width: 960px) {
-      .feat-grid, .arch-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .feat-grid, .arch-grid, .shot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .price-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .nav-links { display: none; }
     }
     @media (max-width: 600px) {
-      .feat-grid, .arch-grid, .price-grid { grid-template-columns: 1fr; }
+      .feat-grid, .arch-grid, .price-grid, .shot-grid, .plan-pills { grid-template-columns: 1fr; }
       .hero { padding-top: 46px; }
     }
   </style>
@@ -290,6 +354,20 @@
               <h4>🖥️ Unlimited Remote PC Agents</h4>
               <p data-t="a3">1-click ZIP with standalone FleetAI_Agent.exe. Outbound WSS + HMAC-SHA256. Zero Python install required.</p>
               <span class="arch-badge">Claude · Codex · AGY · Gemini</span>
+            </div>
+          </div>
+          <div class="shot-grid" aria-label="Product Screenshots">
+            <div class="shot-card" data-zoom="./shot-ai-studio.png">
+              <img src="./shot-ai-studio.png" alt="FleetAI Console Multi-PC AI Agent Studio" loading="lazy">
+              <div class="shot-cap" data-t="sc1">🤖 Unified AI Session Studio (Claude · Codex · Gemini)</div>
+            </div>
+            <div class="shot-card" data-zoom="./shot-remote-30fps.png">
+              <img src="./shot-remote-30fps.png" alt="FleetAI Console 30fps H.264 Remote Desktop" loading="lazy">
+              <div class="shot-cap" data-t="sc2">🎥 30fps H.264 Remote + Multi-Screen + Smart Clipboard</div>
+            </div>
+            <div class="shot-card" data-zoom="./shot-zerotrust.png">
+              <img src="./shot-zerotrust.png" alt="FleetAI Console Zero-Domain 1-Click HTTPS Access" loading="lazy">
+              <div class="shot-cap" data-t="sc3">🔐 Zero-Domain 1-Click HTTPS + Health Diagnostics</div>
             </div>
           </div>
         </div>
@@ -478,7 +556,7 @@
           </details>
           <details>
             <summary data-t="q5_t">What if Windows SmartScreen shows a warning on first run?</summary>
-            <p data-t="q5_d">For indie v1.0 releases without an EV certificate, Windows SmartScreen may show "Windows protected your PC". Click "More info → Run anyway". Every release ships with public SHA-256 checksums for full verification.</p>
+            <p data-t="q5_d">For indie v1.0 releases without an EV certificate, Windows SmartScreen may show "Windows protected your PC". Click "More info → Run anyway". Every release ships with public <a href="https://github.com/yonggunyoung/fleetai-console/releases/download/v1.0.2/SHA256SUMS.txt" target="_blank" rel="noopener" style="color:#38bdf8;text-decoration:underline;">SHA-256 checksums</a> for full verification.</p>
           </details>
         </div>
       </div>
@@ -492,21 +570,75 @@
         <a href="./support.html">Support &amp; Setup Guide</a>
         <a href="./privacy.html">Privacy Policy</a>
         <a href="./terms.html">Terms of Service</a>
+        <a href="https://github.com/yonggunyoung/fleetai-console/releases/tag/v1.0.2" target="_blank" rel="noopener">GitHub Releases</a>
+        <a href="mailto:yonggunyoung@gmail.com">yonggunyoung@gmail.com</a>
       </div>
       <div style="margin-top:6px;">Zero telemetry · 100% Self-Hosted · 14-day refund guarantee</div>
     </div>
   </footer>
+
+  <!-- Instant Pro Direct Checkout & Early-Bird Order Modal -->
+  <div id="proOrderModal" class="modal-bg hidden" role="dialog" aria-modal="true" aria-labelledby="ordModalTitle">
+    <div class="modal-box">
+      <button id="ordCloseBtn" type="button" class="modal-close" aria-label="Close">&times;</button>
+      <span class="modal-badge" data-t="om_badge">⚡ LAUNCH PROMO · 33% OFF LOCK-IN ($39.99 Lifetime)</span>
+      <h3 id="ordModalTitle" class="modal-title" data-t="om_title">Get FleetAI Console Pro Key</h3>
+      <p class="modal-sub" data-t="om_sub">Microsoft Store listing is completing final review. Lock in the exact same <strong>$39.99 Launch Promo (Reg. $59.99, $0/mo)</strong> right now with an official offline Ed25519 Pro License Key — unlocks instantly inside the Free v1.0.2 app with zero reinstall.</p>
+
+      <div class="plan-pills" role="tablist">
+        <button type="button" class="plan-pill active" data-plan="lifetime">💎 Pro Lifetime<strong>$39.99 once</strong></button>
+        <button type="button" class="plan-pill" data-plan="monthly">🔄 Pro Monthly<strong>$14 / mo</strong></button>
+        <button type="button" class="plan-pill" data-plan="team">🏢 Team (5 Hubs)<strong>$39 / mo</strong></button>
+      </div>
+
+      <div class="ord-field">
+        <label for="ordBuyerEmail" data-t="om_email_lbl">Your email for license key delivery (optional):</label>
+        <input id="ordBuyerEmail" type="email" placeholder="you@example.com" autocomplete="email">
+      </div>
+
+      <div class="ord-actions">
+        <a id="ordDirectBtn" href="#" target="_blank" rel="noopener" class="btn btn-primary hidden" data-t="om_direct">💳 Instant Card / PayPal Checkout →</a>
+        <a id="ordKmongBtn" href="#" target="_blank" rel="noopener" class="btn btn-green hidden" data-t="om_kmong">🇰🇷 크몽(Kmong) 국내 안전결제 →</a>
+        <a id="ordMailtoBtn" href="mailto:yonggunyoung@gmail.com" class="btn btn-primary" data-t="om_mailto">✉️ 1-Click Direct Pro Order Email (Lock $39.99)</a>
+        <a id="ordGhBtn" href="https://github.com/yonggunyoung/fleetai-console/issues/new" target="_blank" rel="noopener" class="btn" data-t="om_gh">🐙 Request Pro Key via GitHub (Fastest for Devs)</a>
+        <button id="ordCopyBtn" type="button" class="btn" data-t="om_copy">📋 Copy Order Email &amp; Promo Request (yonggunyoung@gmail.com)</button>
+        <a id="ordFreeBridgeBtn" href="https://github.com/yonggunyoung/fleetai-console/releases/download/v1.0.2/FleetAI_Console_Setup_v1.0.2.exe" class="btn btn-green" data-t="om_free">⬇️ Start Free on 2 PCs Now (v1.0.2 .exe — Upgrade Key Anytime)</a>
+      </div>
+
+      <div class="ord-steps">
+        <strong data-t="om_how_t">How instant activation works (10 seconds):</strong>
+        <ol>
+          <li data-t="om_s1">Install &amp; use <strong>Free v1.0.2</strong> right away (up to 2 PCs free forever).</li>
+          <li data-t="om_s2">Send your 1-click order request → receive payment link &amp; signed <code>FLEET-PRO-...</code> key (usually within hours, 14-day refund guaranteed).</li>
+          <li data-t="om_s3">Click <strong>💎 Free</strong> inside FleetAI Console and paste your key → Unlimited PCs, Multi-Screen Grid, Broadcast &amp; Muse API unlock immediately.</li>
+        </ol>
+      </div>
+      <div class="ord-guarantee" data-t="om_guar">🛡️ 100% Self-Hosted · Offline Ed25519 Key · 14-Day Money-Back Guarantee</div>
+    </div>
+  </div>
+
+  <!-- Screenshot Zoom Lightbox -->
+  <div id="imgLightbox" class="modal-bg hidden" role="dialog" aria-modal="true">
+    <img id="lbImg" class="lb-img" src="" alt="FleetAI Console Screenshot">
+  </div>
 
   <script src="./checkout-config.js"></script>
   <script>
     (function () {
       const cfg = window.FLEETAI_SALES_CONFIG || {};
       const setHref = (id, url) => { const el = document.getElementById(id); if (el && url) el.href = url; };
-      if (cfg.msStoreUrl) {
+      const isHttpUrl = (u) => typeof u === 'string' && /^https?:\/\//i.test(u.trim());
+      const orderEmail = cfg.orderEmail || 'yonggunyoung@gmail.com';
+      const ghRepo = cfg.githubRepo || 'yonggunyoung/fleetai-console';
+      const isMsLive = Boolean(cfg.msStoreLive && isHttpUrl(cfg.msStoreUrl));
+      const directCheckout = isHttpUrl(cfg.directCheckoutUrl) ? cfg.directCheckoutUrl.trim() : '';
+      const liveProLifetimeUrl = directCheckout || (isMsLive ? cfg.msStoreUrl : (isHttpUrl(cfg.proLifetimeUrl) && !cfg.proLifetimeUrl.includes('apps.microsoft.com') ? cfg.proLifetimeUrl : ''));
+      const liveProMonthlyUrl = isHttpUrl(cfg.proMonthlyUrl) ? cfg.proMonthlyUrl.trim() : '';
+      const liveTeamUrl = isHttpUrl(cfg.teamMonthlyUrl) ? cfg.teamMonthlyUrl.trim() : '';
+
+      if (isMsLive) {
         const msBtn = document.getElementById('heroMsStoreBtn');
         if (msBtn) { msBtn.href = cfg.msStoreUrl; msBtn.classList.remove('hidden'); }
-      }
-      if (cfg.msStoreLive && cfg.msStoreUrl) {
         const bar = document.getElementById('livePromoBar');
         const cta = document.getElementById('livePromoCta');
         if (cta) cta.href = cfg.msStoreUrl;
@@ -579,12 +711,20 @@
           hitCounter(`click_pro_src_${trafficSource}`);
         } else if (evName === 'click_shorts_dl') {
           hitCounter('click_shorts_dl');
+        } else if (evName) {
+          hitCounter(evName);
         }
       }
-      ['heroMsStoreBtn', 'heroProBtn', 'planLifeBtn', 'livePromoCta'].forEach((id) => {
-        const el = document.getElementById(id);
-        if (el) el.addEventListener('click', () => trackOutbound('click_buy_pro', 39.99));
-      });
+      setHref('heroFreeBtn', cfg.freeDownloadUrl || '#pricing');
+      setHref('planFreeBtn', cfg.freeDownloadUrl || '#pricing');
+      setHref('ordFreeBridgeBtn', cfg.freeDownloadUrl || '#pricing');
+      if (liveProLifetimeUrl) {
+        setHref('heroProBtn', liveProLifetimeUrl);
+        setHref('planLifeBtn', liveProLifetimeUrl);
+      }
+      if (liveProMonthlyUrl) setHref('planMoBtn', liveProMonthlyUrl);
+      if (liveTeamUrl) setHref('planTeamBtn', liveTeamUrl);
+
       ['heroFreeBtn', 'planFreeBtn'].forEach((id) => {
         const el = document.getElementById(id);
         if (el) el.addEventListener('click', () => trackOutbound('click_download_free', 0));
@@ -598,13 +738,131 @@
           if (!vidTracked && !demoVidEl.muted) { vidTracked = true; hitCounter('click_video_unmute'); }
         });
       }
-      setHref('heroProBtn', cfg.proLifetimeUrl || '#pricing');
-      setHref('heroFreeBtn', cfg.freeDownloadUrl || '#pricing');
-      setHref('planFreeBtn', cfg.freeDownloadUrl || '#pricing');
-      setHref('planLifeBtn', cfg.proLifetimeUrl || cfg.msStoreUrl || '#pricing');
-      setHref('planMoBtn', cfg.proMonthlyUrl || '#pricing');
-      setHref('planTeamBtn', cfg.teamMonthlyUrl || '#pricing');
       if (cfg.version) document.getElementById('footVer').textContent = cfg.version;
+
+      // Screenshot zoom lightbox
+      const lbEl = document.getElementById('imgLightbox');
+      const lbImg = document.getElementById('lbImg');
+      document.querySelectorAll('.shot-card[data-zoom]').forEach((card) => {
+        card.addEventListener('click', () => {
+          lbImg.src = card.getAttribute('data-zoom');
+          lbEl.classList.remove('hidden');
+        });
+      });
+      if (lbEl) lbEl.addEventListener('click', () => lbEl.classList.add('hidden'));
+
+      // Pro Direct Order / Checkout Modal
+      const ordModal = document.getElementById('proOrderModal');
+      const ordEmailInput = document.getElementById('ordBuyerEmail');
+      const ordDirectBtn = document.getElementById('ordDirectBtn');
+      const ordKmongBtn = document.getElementById('ordKmongBtn');
+      const ordMailtoBtn = document.getElementById('ordMailtoBtn');
+      const ordGhBtn = document.getElementById('ordGhBtn');
+      const ordCopyBtn = document.getElementById('ordCopyBtn');
+      const ordFreeBridgeBtn = document.getElementById('ordFreeBridgeBtn');
+      let activePlan = 'lifetime';
+
+      const PLAN_META = {
+        lifetime: { label: 'Pro Lifetime ($39.99 Launch 33% OFF, Reg. $59.99)', price: 39.99, url: liveProLifetimeUrl },
+        monthly: { label: 'Pro Monthly ($14/mo)', price: 14.0, url: liveProMonthlyUrl },
+        team: { label: 'Team / Agency (5 Hubs, $39/mo)', price: 39.0, url: liveTeamUrl },
+      };
+
+      function buildOrderPayload() {
+        const pm = PLAN_META[activePlan] || PLAN_META.lifetime;
+        const buyer = (ordEmailInput && ordEmailInput.value || '').trim() || '(enter your email)';
+        const subject = `[FleetAI Console v${cfg.version || '1.0.2'}] ${pm.label} Order (Code: LAUNCH33)`;
+        const body = [
+          'Hi FleetAI Console team,',
+          '',
+          'I would like to order a FleetAI Console Pro license key with the Launch 33% OFF promo:',
+          `- Plan: ${pm.label}`,
+          `- Delivery Email: ${buyer}`,
+          `- Source: ${trafficSource} (${document.documentElement.lang || 'en'})`,
+          '- Preferred Payment: Card / PayPal / Bank Transfer (KRW)',
+          '',
+          'Please reply with my checkout link and FLEET-PRO license key. Thanks!'
+        ].join('\n');
+        return { pm, subject, body };
+      }
+
+      function refreshOrderLinks() {
+        const { pm, subject, body } = buildOrderPayload();
+        if (ordDirectBtn) {
+          if (pm.url) { ordDirectBtn.href = pm.url; ordDirectBtn.classList.remove('hidden'); }
+          else { ordDirectBtn.classList.add('hidden'); }
+        }
+        if (ordKmongBtn) {
+          if (isHttpUrl(cfg.kmongUrl)) { ordKmongBtn.href = cfg.kmongUrl; ordKmongBtn.classList.remove('hidden'); }
+          else { ordKmongBtn.classList.add('hidden'); }
+        }
+        if (ordMailtoBtn) {
+          ordMailtoBtn.href = `mailto:${encodeURIComponent(orderEmail)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        }
+        if (ordGhBtn) {
+          ordGhBtn.href = `https://github.com/${ghRepo}/issues/new?title=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        }
+      }
+
+      function openOrderModal(plan) {
+        activePlan = PLAN_META[plan] ? plan : 'lifetime';
+        document.querySelectorAll('.plan-pill').forEach((p) => {
+          p.classList.toggle('active', p.getAttribute('data-plan') === activePlan);
+        });
+        refreshOrderLinks();
+        if (ordModal) ordModal.classList.remove('hidden');
+        trackOutbound('click_pro_modal', (PLAN_META[activePlan] || PLAN_META.lifetime).price);
+      }
+      function closeOrderModal() { if (ordModal) ordModal.classList.add('hidden'); }
+
+      document.querySelectorAll('.plan-pill').forEach((p) => {
+        p.addEventListener('click', () => {
+          activePlan = p.getAttribute('data-plan') || 'lifetime';
+          document.querySelectorAll('.plan-pill').forEach((x) => x.classList.toggle('active', x === p));
+          refreshOrderLinks();
+        });
+      });
+      if (ordEmailInput) ordEmailInput.addEventListener('input', refreshOrderLinks);
+      const ordCloseBtn = document.getElementById('ordCloseBtn');
+      if (ordCloseBtn) ordCloseBtn.addEventListener('click', closeOrderModal);
+      if (ordModal) ordModal.addEventListener('click', (e) => { if (e.target === ordModal) closeOrderModal(); });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') { closeOrderModal(); if (lbEl) lbEl.classList.add('hidden'); }
+      });
+
+      function bindProCta(id, plan, liveUrl) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.addEventListener('click', (e) => {
+          trackOutbound('click_buy_pro', (PLAN_META[plan] || PLAN_META.lifetime).price);
+          if (!liveUrl) {
+            e.preventDefault();
+            openOrderModal(plan);
+          }
+        });
+      }
+      bindProCta('heroMsStoreBtn', 'lifetime', isMsLive ? cfg.msStoreUrl : '');
+      bindProCta('livePromoCta', 'lifetime', isMsLive ? cfg.msStoreUrl : '');
+      bindProCta('heroProBtn', 'lifetime', liveProLifetimeUrl);
+      bindProCta('planLifeBtn', 'lifetime', liveProLifetimeUrl);
+      bindProCta('planMoBtn', 'monthly', liveProMonthlyUrl);
+      bindProCta('planTeamBtn', 'team', liveTeamUrl);
+
+      if (ordDirectBtn) ordDirectBtn.addEventListener('click', () => trackOutbound('click_pro_store', 39.99));
+      if (ordMailtoBtn) ordMailtoBtn.addEventListener('click', () => trackOutbound('click_pro_mailto', 39.99));
+      if (ordGhBtn) ordGhBtn.addEventListener('click', () => trackOutbound('click_pro_gh_order', 39.99));
+      if (ordFreeBridgeBtn) ordFreeBridgeBtn.addEventListener('click', () => { trackOutbound('click_download_free', 0); hitCounter('click_pro_modal_free_dl'); });
+      if (ordCopyBtn) {
+        ordCopyBtn.addEventListener('click', async () => {
+          const { subject, body } = buildOrderPayload();
+          const txt = `To: ${orderEmail}\nSubject: ${subject}\n\n${body}`;
+          try { await navigator.clipboard.writeText(txt); } catch {}
+          hitCounter('click_pro_copy_email');
+          const orig = ordCopyBtn.textContent;
+          ordCopyBtn.textContent = cur === 'ko' ? `✅ 복사 완료! (${orderEmail})` : (cur === 'ja' ? `✅ コピー完了！(${orderEmail})` : `✅ Copied! (${orderEmail})`);
+          setTimeout(() => { ordCopyBtn.textContent = orig; }, 2200);
+        });
+      }
 
       const KO = {
         nav_feat: '핵심 기능', nav_cmp: '경쟁 비교', nav_price: '가격 안내', nav_cta: '지금 시작',
@@ -651,7 +909,25 @@
         q4_t: '내 화면 영상이나 AI 대화 내용이 판매자 서버를 거치나요?',
         q4_d: '절대 아닙니다. 100% 구매자 본인 PC에서만 동작하며, 판매자 서버에는 어떤 화면·파일·프롬프트도 저장되거나 통과하지 않습니다.',
         q5_t: '최초 실행 시 Windows SmartScreen 경고가 뜨면 어떻게 하나요?',
-        q5_d: '초기 v1.0 인디 배포판은 EV 코드서명 전 단계로 SmartScreen 안내가 뜰 수 있습니다. "추가 정보 → 실행"으로 진행하며, 모든 배포 파일은 SHA-256 해시로 무결성 검증이 가능합니다.'
+        q5_d: '초기 v1.0 인디 배포판은 EV 코드서명 전 단계로 SmartScreen 안내가 뜰 수 있습니다. "추가 정보 → 실행"으로 진행하며, 모든 배포 파일은 <a href="https://github.com/yonggunyoung/fleetai-console/releases/download/v1.0.2/SHA256SUMS.txt" target="_blank" rel="noopener" style="color:#38bdf8;text-decoration:underline;">SHA-256 해시</a>로 무결성 검증이 가능합니다.',
+        sc1: '🤖 멀티 PC AI 세션 통합 스튜디오 (Claude · Codex · Gemini)',
+        sc2: '🎥 30fps H.264 원격제어 + 멀티화면 + 실시간 양방향 클립보드',
+        sc3: '🔐 도메인 없는 1클릭 암호화 HTTPS + 자가진단 허브',
+        om_badge: '⚡ 런칭 얼리버드 33% 특가 확정 ($39.99 평생 · 월구독 0원)',
+        om_title: 'FleetAI Console Pro 라이선스 신청',
+        om_sub: '현재 Microsoft Store 정식 심사가 최종 단계에 있습니다. 기다리지 않고 <strong>정식판과 100% 동일한 Pro 평생 기능($39.99 특가 / 정가 $59.99)</strong>을 공식 오프라인 Ed25519 라이선스 키로 바로 발급받으실 수 있습니다. 무료판에 키만 붙여넣으면 재설치 없이 즉시 잠금 해제됩니다.',
+        om_email_lbl: '라이선스 키를 받으실 이메일 주소 (선택):',
+        om_direct: '💳 즉시 카드 / PayPal 결제하기 →',
+        om_kmong: '🇰🇷 크몽(Kmong) 국내 안전결제 →',
+        om_mailto: '✉️ 1클릭 Pro 구매·키 발급 이메일 보내기 ($39.99 특가 적용)',
+        om_gh: '🐙 GitHub로 5초 만에 Pro 키 신청하기 (개발자 추천)',
+        om_copy: '📋 주문 이메일 주소·양식 복사 (yonggunyoung@gmail.com)',
+        om_free: '⬇️ 먼저 무료판(2대 영구무료, v1.0.2) 바로 설치하고 쓰기',
+        om_how_t: '10초 즉시 활성화 절차:',
+        om_s1: '먼저 <strong>무료판 v1.0.2</strong>를 설치해 2대까지 바로 사용해 보세요.',
+        om_s2: '위 1클릭 주문 요청을 보내주시면 결제 안내와 서명된 <code>FLEET-PRO-...</code> 키를 신속히 회신드립니다 (14일 환불 보장).',
+        om_s3: '콘솔 상단 <strong>💎 Free</strong> 버튼에 키를 붙여넣는 순간 무제한 PC·멀티화면·일괄지시·Muse API가 즉시 열립니다.',
+        om_guar: '🛡️ 100% 자가 호스팅 · 오프라인 Ed25519 키 · 14일 환불 보장'
       };
       const JA = {
         nav_feat: '主要機能', nav_cmp: '比較', nav_price: '料金', nav_cta: '今すぐ開始',
@@ -698,7 +974,25 @@
         q4_t: '画面映像やAIチャット内容が外部サーバーに保存されますか？',
         q4_d: '一切ありません。100%ご自身のPCのみで動作し、開発者サーバーへデータや映像が通過することはゼロです。',
         q5_t: '初回起動時にWindows SmartScreen警告が出た場合は？',
-        q5_d: 'GitHub直販インディー版ではSmartScreenが表示される場合があります。「詳細情報 → 実行」で起動でき、全ファイルはSHA-256で検証可能です。'
+        q5_d: 'GitHub直販インディー版ではSmartScreenが表示される場合があります。「詳細情報 → 実行」で起動でき、全ファイルは<a href="https://github.com/yonggunyoung/fleetai-console/releases/download/v1.0.2/SHA256SUMS.txt" target="_blank" rel="noopener" style="color:#38bdf8;text-decoration:underline;">SHA-256</a>で検証可能です。',
+        sc1: '🤖 マルチPC AIセッション統合スタジオ (Claude・Codex・Gemini)',
+        sc2: '🎥 30fps H.264リモート + マルチ画面 + 双方向クリップボード',
+        sc3: '🔐 ドメイン不要 1クリックHTTPS + 自己診断ハブ',
+        om_badge: '⚡ 発売記念 33%OFF 特価確保 ($39.99 買い切り・月額0円)',
+        om_title: 'FleetAI Console Pro ライセンス申込',
+        om_sub: '現在Microsoft Store最終審査中です。お待ちいただかずに<strong>正規版と100%同一のPro買い切り版（$39.99特価 / 定価$59.99）</strong>を公式オフラインEd25519キーで即時発行いたします。無料版にキーを貼るだけで再インストール不要で解放されます。',
+        om_email_lbl: 'ライセンスキー送付先メールアドレス（任意）:',
+        om_direct: '💳 クレジットカード / PayPal で即時決済 →',
+        om_kmong: '🇰🇷 Kmong 決済ページ →',
+        om_mailto: '✉️ 1クリック Pro 注文メール送信（$39.99 特価適用）',
+        om_gh: '🐙 GitHubから5秒でProキーを申請（開発者向け）',
+        om_copy: '📋 注文メールアドレス・テンプレートをコピー (yonggunyoung@gmail.com)',
+        om_free: '⬇️ まず2台永久無料版 (v1.0.2 .exe) を今すぐ試す',
+        om_how_t: '10秒でPro解放する手順:',
+        om_s1: 'まず<strong>無料版 v1.0.2</strong>をインストールし、2台まで無料でお試しください。',
+        om_s2: '1クリック申込をお送りいただくと決済案内と署名済み <code>FLEET-PRO-...</code> キーをお送りします（14日間返金保証）。',
+        om_s3: 'コンソール上部 <strong>💎 Free</strong> にキーを貼り付けると即座に台数無制限・マルチ画面・一括指示・APIが解放されます。',
+        om_guar: '🛡️ 100% セルフホスト · オフラインEd25519キー · 14日間返金保証'
       };
       const EN = {};
       document.querySelectorAll('[data-t]').forEach((el) => { EN[el.getAttribute('data-t')] = el.innerHTML; });
@@ -721,6 +1015,10 @@
       }
       document.getElementById('langBtn').onclick = () => applyLang(cur === 'en' ? 'ko' : (cur === 'ko' ? 'ja' : 'en'));
       applyLang(cur);
+      const buyParam = (urlParams.get('buy') || '').toLowerCase();
+      if (['pro', 'lifetime', 'monthly', 'team'].includes(buyParam)) {
+        openOrderModal(buyParam === 'pro' ? 'lifetime' : buyParam);
+      }
       // Session-deduped landing pageview + language + UTM/referrer hit
       try {
         if (!sessionStorage.getItem('fleetai_pv_logged')) {
