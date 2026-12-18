@@ -1,10 +1,10 @@
 'use strict';
 window.FLEETAI_SALES_CONFIG = {
-  version: '1.0.4',
+  version: '1.0.5',
   msStoreLive: false,
   msStoreUrl: 'https://apps.microsoft.com/detail/9NDLZSFL340R',
   directCheckoutUrl: 'https://yonggun6.gumroad.com/l/fleetai-pro',
-  freeDownloadUrl: 'https://github.com/yonggunyoung/fleetai-console/releases/download/v1.0.4/FleetAI_Console_Setup_v1.0.4.exe',
+  freeDownloadUrl: 'https://github.com/yonggunyoung/fleetai-console/releases/download/v1.0.5/FleetAI_Console_Setup_v1.0.5.exe',
   proLifetimeUrl: 'https://yonggun6.gumroad.com/l/fleetai-pro',
   proMonthlyUrl: '#checkout-pro-monthly',
   teamMonthlyUrl: '#checkout-team',
