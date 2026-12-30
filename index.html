@@ -265,7 +265,13 @@
       .modal-box { padding: 18px 15px; }
       .hero { padding-top: 46px; }
     }
-  </style>
+  .build-options{display:flex;align-items:center;font-size:14px;gap:6px 16px;flex-wrap:wrap;margin:18px 0 12px}
+    .build-options strong{font-size:12px;letter-spacing:.035em}
+    .build-options a,.build-options button{background:none;border:none;color:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:4px;padding:8px 0;font:inherit}
+    .build-options output{overflow-wrap:anywhere}
+    .build-options output:not(:empty){width:100%}
+    .build-options input{width:100%;max-width:38rem;color:#132238;background:#fff;border-radius:6px;padding:10px}
+    </style>
   <!-- Google Ads Global Tag (AW-18628781603) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18628781603"></script>
   <script>
@@ -322,9 +328,16 @@
           Manage Claude Code, Codex, Antigravity &amp; Gemini sessions across unlimited Windows PCs — plus 30fps H.264 remote desktop, 1-click no-domain phone access, voice AI, and an Agent REST/SSE API. Zero relay server cost.
         </p>
         <div class="hero-btns">
-          <a id="heroMsStoreBtn" href="#pricing" class="btn btn-primary hidden" data-t="hero_ms">🪟 Buy on Microsoft Store (Zero SmartScreen)</a>
+          <a id="heroMsStoreBtn" href="#pricing" class="btn btn-primary hidden" data-t="hero_ms">Microsoft Store for Windows</a>
           <a id="heroProBtn" href="#pricing" class="btn btn-primary" data-t="hero_pro">💎 Get Pro Lifetime ($29.99 Founding 50% OFF · Reg. $59.99)</a>
-          <a id="heroFreeBtn" href="#pricing" class="btn btn-green" data-t="hero_free">⬇️ Download Free (2 PCs Forever)</a>
+          <a id="heroFreeBtn" href="#pricing" class="btn btn-green" data-t="hero_free">Download Free (2 PCs Forever)</a>
+        </div>
+        <div class="build-options">
+          <strong>Windows x64 · 1.0.6</strong>
+          <a href="https://github.com/yonggunyoung/fleetai-console/releases/download/v1.0.6/FleetAI_Console_Portable_v1.0.6.zip" data-t="portable_link">Portable ZIP</a>
+          <a href="https://github.com/yonggunyoung/fleetai-console/releases/download/v1.0.6/SHA256SUMS.txt" data-t="hash_link">Verify downloads</a>
+          <button type="button" id="transfer-link" data-t="send_link">Copy link for another PC</button>
+          <output id="transfer-result" aria-live="polite"></output>
         </div>
         <div class="trust-row">
           <span data-t="t1">✅ Zero monthly relay cost</span>
@@ -887,15 +900,16 @@
       }
 
       const KO = {
+        portable_link:'무설치 ZIP', hash_link:'파일 검증용 SHA-256', send_link:'다른 PC에서 열 링크 복사',
         nav_feat: '핵심 기능', nav_cmp: '경쟁 비교', nav_price: '가격 안내', nav_cta: '지금 시작',
         live_bar_txt: '🔥 파운딩 얼리버드 50% 특가 오픈! ($59.99 → $29.99 평생소장 · 월구독 0원 · 결제 즉시 Pro 키 자동 발급)',
         live_bar_cta: '50% 특가 바로 결제 ($29.99) →',
         eyebrow: '⚡ v1.0.6 PC와 모바일에서 쓰는 AI 작업함 (한국어·영어·일본어) · Python 불필요',
         hero_h1: '모든 PC와 <span class="grad">AI 코딩 에이전트</span>를 단 하나의 Zero-Trust 콘솔로 통합 제어',
         hero_sub: '여러 대의 Windows PC에서 돌아가는 Claude Code·Codex·Antigravity·Gemini 세션 관리부터 30fps H.264 초저지연 원격제어, 도메인 없는 1클릭 폰 접속, 음성 AI, 외부 Agent API까지. 중계 서버 유지비 0원.',
-        hero_ms: '🪟 Microsoft Store 정식판 구매 (SmartScreen 경고 0)',
+        hero_ms: 'Windows용 Microsoft Store',
         hero_pro: '💎 Pro 평생 라이선스 ($29.99 파운딩 50% 특가 · 정가 $59.99)',
-        hero_free: '⬇️ 무료 다운로드 (2대 영구 무료)',
+        hero_free: '무료 다운로드 (2대 영구 무료)',
         t1: '✅ 월 중계서버 유지비 0원', t2: '✅ Windows 원클릭 설치(.exe)',
         t3: '✅ Cloudflare Zero-Trust 완벽 지원', t4: '✅ 14일 환불 보장',
         vid_cap: '🎬 공식 제품 시연 영상 (1920×1080 · 영어 나레이션) — 멀티 PC AI 스튜디오 + 30fps 원격 + 도메인 없는 폰 접속',
@@ -957,15 +971,16 @@
         om_guar: '🛡️ 100% 자가 호스팅 · 오프라인 Ed25519 키 · 14일 환불 보장'
       };
       const JA = {
+        portable_link:'ポータブル版 ZIP', hash_link:'ファイルの照合用 SHA-256', send_link:'別の PC で開くリンクをコピー',
         nav_feat: '主要機能', nav_cmp: '比較', nav_price: '料金', nav_cta: '今すぐ開始',
         live_bar_txt: '🔥 創設アーリーバード 50%OFF 特価！（$59.99 → $29.99 買い切り・月額なし・即時キー発行）',
         live_bar_cta: '50%OFFで購入 ($29.99) →',
         eyebrow: '⚡ v1.0.6 PCとスマホで使える AI タスク (日本語・英語・韓国語) · Python不要',
         hero_h1: '複数PCと <span class="grad">AIコーディングエージェント</span> を1つのZero-Trustコンソールで統合制御',
         hero_sub: '複数Windows PC上の Claude Code・Codex・Antigravity・Gemini セッション管理から、30fps H.264 超低遅延リモート操作、ドメイン不要の1クリック外部接続、音声AI、REST/SSE APIまで。月額サーバー維持費ゼロ。',
-        hero_ms: '🪟 Microsoft Store 正規版を購入 (SmartScreen警告なし)',
+        hero_ms: 'Windows 版 Microsoft Store',
         hero_pro: '💎 Pro 買い切りライセンス ($29.99 創設50%OFF · 定価 $59.99)',
-        hero_free: '⬇️ 無料ダウンロード (2台まで永久無料)',
+        hero_free: '無料ダウンロード (2台まで永久無料)',
         t1: '✅ 月額リレーサーバー費 ¥0', t2: '✅ Windows 1クリック導入 (.exe)',
         t3: '✅ Cloudflare Zero-Trust / Tailscale対応', t4: '✅ 14日間返金保証',
         vid_cap: '🎬 公式デモ動画 (1920×1080) — マルチPC AIスタジオ + 30fpsリモート + ドメイン不要スマホ接続',
@@ -1066,5 +1081,19 @@
       }
     })();
   </script>
+<script>
+document.getElementById('transfer-link').addEventListener('click',async()=>{
+ const lang=document.documentElement.lang, url='https://yonggunyoung.github.io/fleetai-console/?lang='+(['ja','ko'].includes(lang)?lang:'en');
+ const out=document.getElementById('transfer-result');
+ try {
+   await navigator.clipboard.writeText(url);
+   out.textContent=lang==='ko'?'다운로드 페이지 링크를 복사했습니다.':lang==='ja'?'ダウンロードページのリンクをコピーしました。':'Download page link copied.';
+ } catch {
+   const input=document.createElement('input');
+   input.value=url;input.readOnly=true;input.setAttribute('aria-label','FleetAI Console URL');
+   out.replaceChildren(input);input.focus();input.select();
+ }
+});
+</script>
 </body>
 </html>
